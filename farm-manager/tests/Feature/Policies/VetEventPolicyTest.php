@@ -55,12 +55,10 @@ test('previous vet loses access, but the old records stay visible to owner and i
     $animal = Animal::factory()->create(['farm_id' => $farm->id]);
     $oldRecord = VetEvent::factory()->create(['animal_id' => $animal->id, 'vet_id' => $oldVet->id]);
 
-    // Старият ветеринар вече няма достъп.
     expect($oldVet->can('view', $oldRecord))->toBeFalse();
     expect($oldVet->can('update', $oldRecord))->toBeFalse();
     expect($oldVet->can('create', [VetEvent::class, $farm]))->toBeFalse();
 
-    // Записът остава видим за собственика, инспектора и новия ветеринар.
     expect($owner->can('view', $oldRecord))->toBeTrue();
     expect($inspector->can('view', $oldRecord))->toBeTrue();
     expect($newVet->can('view', $oldRecord))->toBeTrue();

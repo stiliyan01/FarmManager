@@ -6,7 +6,6 @@ import { Input } from '@/components/ui/input';
 import AppLayout from '@/layouts/app-layout';
 import { Head, Link, useForm } from '@inertiajs/react';
 
-// Регистрация на нов животновъден обект от ОДБХ.
 export default function FarmCreate({ regions }) {
     const { data, setData, post, processing, errors } = useForm({
         region_id: '',
@@ -37,7 +36,6 @@ export default function FarmCreate({ regions }) {
 
             <Panel className="max-w-2xl">
                 <form onSubmit={submit} className="grid gap-5">
-                    {/* Областта избира само администраторът – регистраторът работи в своята */}
                     {regions.length > 0 && (
                         <FormField label="Област *" htmlFor="region_id" error={errors.region_id}>
                             <SelectInput id="region_id" value={data.region_id} onChange={(event) => setData('region_id', event.target.value)}>

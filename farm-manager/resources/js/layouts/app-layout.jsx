@@ -1,10 +1,8 @@
 import AppLogo from '@/components/app-logo';
 import { Link, usePage } from '@inertiajs/react';
 import { Menu, X } from 'lucide-react';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 
-// Цветът на менюто зависи от ролята: ферма (собственик, ветеринар), ОДБХ или администратор.
-// theme сменя и основния цвят на бутоните и връзките (виж app.css).
 const menuColors = {
     farm: { menu: 'bg-menu-farm', active: 'bg-menu-farm-active', user: 'bg-menu-farm-user', theme: '', section: null },
     odbh: { menu: 'bg-menu-odbh', active: 'bg-menu-odbh-active', user: 'bg-menu-odbh-user', theme: 'theme-odbh', section: 'ОДБХ' },
@@ -23,7 +21,6 @@ function getMenuColors(role) {
     return menuColors.farm;
 }
 
-// Общото меню на ролята.
 function getMainMenu(role, farm) {
     if (role === 'vet') {
         return [
@@ -59,6 +56,7 @@ function getMainMenu(role, farm) {
                 href: route('farms.index'),
                 isActive: route().current('farms.index') || route().current('farms.create') || route().current('farms.edit'),
             },
+            { title: 'Покани', href: route('invitations.index'), isActive: route().current('invitations.index') },
             { title: 'Видове и породи', href: route('species.index'), isActive: route().current('species.*') },
             { title: 'Препарати', href: route('medications.index'), isActive: route().current('medications.*') },
             { title: 'Ваксинационни схеми', href: route('vaccination-schemes.index'), isActive: route().current('vaccination-schemes.*') },
@@ -67,8 +65,6 @@ function getMainMenu(role, farm) {
         ];
     }
 
-    // Собственикът работи в своята ферма и менюто му е менюто на фермата.
-    // Извън нея (напр. в настройките) му трябва връзка обратно.
     if (!farm) {
         return [{ title: 'Моята ферма', href: route('dashboard'), isActive: false }];
     }
@@ -76,7 +72,6 @@ function getMainMenu(role, farm) {
     return [];
 }
 
-// Страниците на фермата, която е отворена в момента.
 function getFarmMenu(role, farm) {
     const items = [
         { title: 'Табло', href: route('farms.show', farm.id), isActive: route().current('farms.show') },
@@ -113,6 +108,22 @@ export default function AppLayout({ farm, children }) {
     const mainItems = getMainMenu(role, farm);
     const farmItems = farm ? getFarmMenu(role, farm) : [];
 
+    useEffect(() => {
+        if (!isMenuOpen) {
+            return;
+        }
+
+        function closeOnEscape(event) {
+            if (event.key === 'Escape') {
+                setIsMenuOpen(false);
+            }
+        }
+
+        document.addEventListener('keydown', closeOnEscape);
+
+        return () => document.removeEventListener('keydown', closeOnEscape);
+    }, [isMenuOpen]);
+
     function linkClass(item) {
         if (item.isActive) {
             return `${colors.active} block rounded-lg px-3 py-2.5 font-semibold`;
@@ -123,32 +134,37 @@ export default function AppLayout({ farm, children }) {
 
     return (
         <div className={`min-h-screen md:flex ${colors.theme}`}>
-            {/* На телефон менюто е скрито зад бутон */}
-            <div className={`${colors.menu} sticky top-0 z-20 flex items-center justify-between px-4 py-2 text-white md:hidden`}>
-                <AppLogo section={colors.section} />
+            <div className={`${colors.menu} sticky top-0 z-30 flex h-14 items-center justify-between px-4 text-white md:hidden`}>
+                <Link href={route('dashboard')}>
+                    <AppLogo section={colors.section} />
+                </Link>
                 <button
                     type="button"
                     onClick={() => setIsMenuOpen(!isMenuOpen)}
                     aria-label={isMenuOpen ? 'Затвори менюто' : 'Отвори менюто'}
                     aria-expanded={isMenuOpen}
-                    className="flex h-11 w-11 items-center justify-center rounded-lg"
+                    aria-controls="main-menu"
+                    className="-mr-2 flex h-11 w-11 items-center justify-center rounded-lg hover:bg-white/10"
                 >
                     {isMenuOpen ? <X /> : <Menu />}
                 </button>
             </div>
 
             <nav
+                id="main-menu"
                 aria-label="Основно меню"
-                className={`${colors.menu} ${isMenuOpen ? 'flex' : 'hidden'} flex-col gap-6 px-4 pt-2 pb-6 text-white md:sticky md:top-0 md:flex md:h-screen md:w-60 md:shrink-0 md:overflow-y-auto md:pt-6`}
+                className={`${colors.menu} ${isMenuOpen ? 'flex' : 'hidden'} flex-col gap-6 px-4 pt-2 pb-6 text-white max-md:fixed max-md:inset-x-0 max-md:top-14 max-md:bottom-0 max-md:z-30 max-md:overflow-y-auto max-md:overscroll-contain md:sticky md:top-0 md:flex md:h-screen md:w-60 md:shrink-0 md:overflow-y-auto md:pt-6`}
             >
                 <div className="hidden px-2 md:block">
-                    <AppLogo section={colors.section} />
+                    <Link href={route('dashboard')}>
+                        <AppLogo section={colors.section} />
+                    </Link>
                 </div>
 
                 {mainItems.length > 0 && (
                     <div className="flex flex-col gap-1">
                         {mainItems.map((item) => (
-                            <Link key={item.title} href={item.href} className={linkClass(item)}>
+                            <Link key={item.title} href={item.href} aria-current={item.isActive ? 'page' : undefined} className={linkClass(item)}>
                                 {item.title}
                             </Link>
                         ))}
@@ -159,7 +175,7 @@ export default function AppLayout({ farm, children }) {
                     <div className="flex flex-col gap-1">
                         <div className="truncate px-3 pb-1 text-xs font-semibold tracking-wide text-white/50 uppercase">{farm.name}</div>
                         {farmItems.map((item) => (
-                            <Link key={item.title} href={item.href} className={linkClass(item)}>
+                            <Link key={item.title} href={item.href} aria-current={item.isActive ? 'page' : undefined} className={linkClass(item)}>
                                 {item.title}
                             </Link>
                         ))}

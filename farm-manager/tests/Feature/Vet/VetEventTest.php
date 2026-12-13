@@ -19,7 +19,6 @@ beforeEach(function () {
     $this->antibiotic = Medication::factory()->create(['withdrawal_milk_days' => 5, 'withdrawal_meat_days' => 21]);
 });
 
-// Данните от формата за нов запис. Тестът подава само това, което го интересува.
 function vetEventData(array $data): array
 {
     return array_merge([
@@ -114,7 +113,6 @@ test('vaccination and treatment need a medication', function () {
         ->post(route('farms.vet-events.store', $this->farm), vetEventData(['type' => 'vaccination', 'animal_ids' => [$animal->id]]))
         ->assertSessionHasErrors('medication_id');
 
-    // При преглед препарат не е нужен.
     $this->actingAs($this->vet)
         ->post(route('farms.vet-events.store', $this->farm), vetEventData(['type' => 'exam', 'animal_ids' => [$animal->id]]))
         ->assertSessionHasNoErrors();
@@ -178,7 +176,6 @@ test('editing a record recalculates the quarantine and goes to the activity log'
     expect($event->dose)->toBe('8 ml');
     expect($event->meat_withdrawal_until->toDateString())->toBe($eventDate->copy()->addDays(21)->toDateString());
 
-    // Правило 5: в журнала има кой е редактирал и старата и новата стойност.
     $log = Activity::where('subject_type', VetEvent::class)
         ->where('subject_id', $event->id)
         ->where('description', 'updated')

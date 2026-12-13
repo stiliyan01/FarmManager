@@ -34,7 +34,6 @@ test('late records and farms without a vet show up as signals', function () {
     FarmVet::factory()->create(['farm_id' => $farm->id, 'vet_id' => $vet->id]);
     $animal = Animal::factory()->create(['farm_id' => $farm->id]);
 
-    // Преглед отпреди 20 дни, въведен едва днес – закъснял запис (правило 3).
     VetEvent::factory()->create(['animal_id' => $animal->id, 'vet_id' => $vet->id, 'event_date' => today()->subDays(20)]);
 
     Farm::factory()->create(['region_id' => $this->shumen->id]);

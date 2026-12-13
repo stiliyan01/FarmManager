@@ -13,7 +13,6 @@ class VetEventFactory extends Factory
     {
         return [
             'animal_id' => Animal::factory(),
-            // Фермата се взима от животното, за да съвпадат.
             'farm_id' => function (array $attributes) {
                 return Animal::find($attributes['animal_id'])->farm_id;
             },

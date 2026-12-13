@@ -6,7 +6,6 @@ import { Button } from '@/components/ui/button';
 import AppLayout from '@/layouts/app-layout';
 import { Head, Link } from '@inertiajs/react';
 
-// Етикетът до фермата: първо просрочените, после предстоящите, иначе „в срок“.
 function farmBadge(farm) {
     if (farm.overdue > 0) {
         return <Pill color="red">просрочени: {farm.overdue}</Pill>;
@@ -19,7 +18,6 @@ function farmBadge(farm) {
     return <Pill color="green">в срок</Pill>;
 }
 
-// „Моят ден“ – таблото на ветеринаря.
 export default function VetDashboard({ today, farms, totals, upcoming }) {
     return (
         <AppLayout>

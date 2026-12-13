@@ -1,6 +1,5 @@
 import InputError from '@/components/input-error';
 
-// Видът на записа като група бутони: Ваксинация, Лечение, Преглед, Изследване.
 export default function TypePicker({ types, value, onChange, error }) {
     return (
         <fieldset>

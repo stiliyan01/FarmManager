@@ -4,7 +4,6 @@
     <meta charset="utf-8">
     <title>{{ $title }}</title>
     <style>
-        /* DejaVu Sans е вграден в dompdf и поддържа кирилица. */
         body { font-family: 'DejaVu Sans', sans-serif; font-size: 9px; color: #17201b; }
         h1 { font-size: 15px; margin: 0 0 4px; }
         .subtitle { color: #5b6660; margin-bottom: 12px; font-size: 10px; }

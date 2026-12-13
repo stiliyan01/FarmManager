@@ -14,7 +14,6 @@ return new class extends Migration
             $table->string('reg_number')->unique();
             $table->string('name');
             $table->string('settlement');
-            // Празно, докато собственикът не приеме поканата.
             $table->foreignId('owner_id')->nullable()->constrained('users');
             $table->unsignedInteger('capacity')->nullable();
             $table->string('status')->default('active');

@@ -18,7 +18,6 @@ class AssignVetRequest extends FormRequest
         $vetRules = ['required', Rule::exists('users', 'id')->where('role', Role::Vet->value)];
         $dateRules = ['required', 'date', 'before_or_equal:today'];
 
-        // При смяна: друг ветеринар и дата след началото на сегашното назначение.
         $currentAssignment = $this->route('farm')->activeVetAssignment;
         if ($currentAssignment !== null) {
             $vetRules[] = Rule::notIn([$currentAssignment->vet_id]);

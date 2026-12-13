@@ -6,7 +6,6 @@ use App\Actions\CheckFarmAnimals;
 use Illuminate\Http\Request;
 use Inertia\Inertia;
 
-// „Моят ден“ – таблото на ветеринаря: назначените ферми и какво предстои в тях.
 class VetDashboardController extends Controller
 {
     public function index(Request $request, CheckFarmAnimals $checkFarmAnimals)
@@ -36,7 +35,6 @@ class VetDashboardController extends Controller
             $totals['overdue'] += $farmRow['overdue'];
             $totals['upcoming'] += $farmRow['upcoming'];
 
-            // Една и съща ваксина в една ферма на една дата е един ред с броя животни.
             foreach ($check['upcoming'] as $vaccination) {
                 $key = $farm->id.'|'.$vaccination['scheme'].'|'.$vaccination['due_date']->toDateString();
 

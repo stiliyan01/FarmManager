@@ -13,7 +13,7 @@ export default [
             ...react.configs.flat.recommended.languageOptions,
             globals: {
                 ...globals.browser,
-                route: 'readonly', // идва от Ziggy (@routes в app.blade.php)
+                route: 'readonly',
             },
         },
         rules: {

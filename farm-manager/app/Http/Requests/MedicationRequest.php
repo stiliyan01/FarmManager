@@ -4,7 +4,6 @@ namespace App\Http\Requests;
 
 use Illuminate\Foundation\Http\FormRequest;
 
-// Нов препарат и редакция на препарат – правилата са едни и същи.
 class MedicationRequest extends FormRequest
 {
     public function rules(): array

@@ -19,7 +19,6 @@ use Inertia\Inertia;
 
 class FarmController extends Controller
 {
-    // Списък с фермите: за регистратора и инспектора – в тяхната област, за админа – всички.
     public function index(Request $request)
     {
         $user = $request->user();
@@ -71,12 +70,10 @@ class FarmController extends Controller
             'regionName' => $user->region?->name,
             'filters' => ['search' => $search, 'filter' => $filter],
             'canCreate' => $user->can('create', Farm::class),
-            // Инспекторът само гледа, регистраторът и админът управляват.
             'canManage' => $user->role !== Role::Inspector,
         ]);
     }
 
-    // Табло на фермата: обобщение, какво изисква внимание, последни записи, ветеринар и проверка.
     public function show(Request $request, Farm $farm, CheckFarmAnimals $checkFarmAnimals)
     {
         Gate::authorize('view', $farm);
@@ -127,7 +124,6 @@ class FarmController extends Controller
     {
         Gate::authorize('create', Farm::class);
 
-        // Областта избира само администраторът. Регистраторът работи в своята.
         $regions = [];
         if ($request->user()->role === Role::Admin) {
             $regions = Region::orderBy('name')->get(['id', 'name']);
@@ -162,7 +158,6 @@ class FarmController extends Controller
             ->with('success', 'Обектът е регистриран. Остава да назначите обслужващ ветеринар.');
     }
 
-    // Управление на обекта: данни, собственик (покана) и обслужващ ветеринар.
     public function edit(Farm $farm)
     {
         Gate::authorize('manage', $farm);
@@ -191,7 +186,6 @@ class FarmController extends Controller
             ];
         }
 
-        // Ветеринарите за падащото меню – с броя ферми, които вече обслужват.
         $vets = [];
         foreach (User::where('role', Role::Vet)->withCount('assignedFarms')->orderBy('name')->get() as $vet) {
             $vets[] = [
@@ -229,7 +223,6 @@ class FarmController extends Controller
         return back()->with('success', 'Данните за обекта са запазени.');
     }
 
-    // Статус в списъка с ферми. Първо се гледа ветеринарят – без него няма кой да ваксинира.
     private function farmStatus(Farm $farm): string
     {
         if ($farm->activeVetAssignment === null) {
@@ -252,7 +245,6 @@ class FarmController extends Controller
         };
     }
 
-    // Фермите, между които може да се превключва от таблото: на собственика – неговите, на ветеринаря – назначените.
     private function myFarms(User $user): array
     {
         $farms = [];
@@ -273,7 +265,6 @@ class FarmController extends Controller
         return $result;
     }
 
-    // Последните записи. Масовият запис (общ batch_id) се показва на един ред с броя животни.
     private function recentEvents(Farm $farm): array
     {
         $events = $farm->vetEvents()

@@ -8,7 +8,6 @@ use App\Models\Species;
 use App\Models\VaccinationScheme;
 use Inertia\Inertia;
 
-// Ваксинационните схеми по вид – по тях се смятат предстоящите и просрочените ваксинации.
 class VaccinationSchemeController extends Controller
 {
     public function index()

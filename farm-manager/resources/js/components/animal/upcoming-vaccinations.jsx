@@ -1,6 +1,5 @@
 import Panel from '@/components/panel';
 
-// Задължителните ваксинации и кога е следващата. Просрочените са в червено.
 export default function UpcomingVaccinations({ vaccinations }) {
     return (
         <Panel title="Предстоящи ваксинации">

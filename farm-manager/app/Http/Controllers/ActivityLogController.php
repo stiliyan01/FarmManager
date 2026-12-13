@@ -16,7 +16,6 @@ use Illuminate\Support\Carbon;
 use Inertia\Inertia;
 use Spatie\Activitylog\Models\Activity;
 
-// Журналът на действията (spatie/laravel-activitylog) – кой какво е създал, променил или изтрил.
 class ActivityLogController extends Controller
 {
     private const ACTIONS = [
@@ -92,7 +91,6 @@ class ActivityLogController extends Controller
         ]);
     }
 
-    // Кое е животното или фермата – за да се разбира записът без да се търси по номер.
     private function subjectText(Activity $activity): ?string
     {
         $subject = $activity->subject;
@@ -117,11 +115,9 @@ class ActivityLogController extends Controller
             return $subject->name;
         }
 
-        // Записът вече е изтрит.
         return null;
     }
 
-    // Старата и новата стойност на всяко променено поле. Показват се само при редакция.
     private function changes(Activity $activity): array
     {
         if ($activity->description !== 'updated') {
@@ -149,7 +145,6 @@ class ActivityLogController extends Controller
             return '—';
         }
 
-        // Датите се пазят в журнала в UTC, напр. 2026-11-09T22:00:00.000000Z.
         if (in_array($field, self::DATE_FIELDS)) {
             return Carbon::parse($value)->setTimezone(config('app.timezone'))->format('d.m.Y');
         }

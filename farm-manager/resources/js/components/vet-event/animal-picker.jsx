@@ -3,7 +3,6 @@ import { Input } from '@/components/ui/input';
 import { X } from 'lucide-react';
 import { useState } from 'react';
 
-// Избор на животни за записа – едно по едно или цяла група наведнъж (масова ваксинация).
 export default function AnimalPicker({ animals, selectedIds, onChange }) {
     const [search, setSearch] = useState('');
 
@@ -14,7 +13,6 @@ export default function AnimalPicker({ animals, selectedIds, onChange }) {
         return text.includes(search.toLowerCase());
     });
 
-    // Групите и колко животни има във всяка – за бутоните „цялата група“.
     const groups = {};
     for (const animal of animals) {
         if (animal.group_name) {
@@ -98,7 +96,6 @@ export default function AnimalPicker({ animals, selectedIds, onChange }) {
                 aria-label="Търси животно"
             />
 
-            {/* relative – скритите полета на отметките да остават в кутията и да не удължават страницата */}
             <ul className="relative max-h-72 divide-y overflow-y-auto rounded-lg border bg-white">
                 {visibleAnimals.length === 0 && <li className="text-muted-foreground px-3 py-3">Няма такова животно.</li>}
 

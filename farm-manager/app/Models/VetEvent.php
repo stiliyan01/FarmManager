@@ -38,7 +38,6 @@ class VetEvent extends Model
         ];
     }
 
-    // Всяка промяна по записа отива в журнала – със старата и новата стойност.
     public function getActivitylogOptions(): LogOptions
     {
         return LogOptions::defaults()
@@ -67,13 +66,11 @@ class VetEvent extends Model
         return $this->belongsTo(Medication::class);
     }
 
-    // След колко дни от мероприятието ветеринарят е въвел записа.
     public function enteredAfterDays(): int
     {
         return (int) $this->event_date->diffInDays($this->created_at);
     }
 
-    // Правило 3: записът е въведен повече от 7 дни след мероприятието – сигнал за инспектора.
     public function isLate(): bool
     {
         return $this->enteredAfterDays() > 7;

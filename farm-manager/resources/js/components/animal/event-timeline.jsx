@@ -2,7 +2,6 @@ import Pill from '@/components/pill';
 import { eventDotColors, eventTypeColors } from '@/lib/colors';
 import { Link } from '@inertiajs/react';
 
-// Заглавие на записа: препаратът (и дозата), а ако няма препарат – видът на записа.
 function eventTitle(event) {
     if (!event.medication) {
         return event.type_label;
@@ -15,7 +14,6 @@ function eventTitle(event) {
     return event.medication;
 }
 
-// Ветеринарната история като времева линия – най-новите записи са най-горе.
 export default function EventTimeline({ events }) {
     if (events.length === 0) {
         return <p className="text-muted-foreground mt-4">Няма записи.</p>;

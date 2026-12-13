@@ -1,6 +1,5 @@
 import AppLogoIcon from '@/components/app-logo-icon';
 
-// Логото в менюто. За ОДБХ и админа след името стои и разделът – „Стадо · ОДБХ“.
 export default function AppLogo({ section }) {
     return (
         <div className="flex items-center gap-2.5">

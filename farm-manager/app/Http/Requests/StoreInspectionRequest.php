@@ -6,7 +6,6 @@ use App\Enums\InspectionResult;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 
-// Правото (инспектор от областта на фермата) се проверява в контролера, след като фермата е избрана.
 class StoreInspectionRequest extends FormRequest
 {
     public function rules(): array

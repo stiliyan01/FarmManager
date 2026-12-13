@@ -2,8 +2,6 @@ import FormField from '@/components/form-field';
 import SelectInput from '@/components/select-input';
 import { Input } from '@/components/ui/input';
 
-// Препарат, доза и карантинният срок на избрания препарат.
-// Самите дати на карантината се смятат в сървъра при записа (CalculateWithdrawalDates).
 export default function MedicationFields({ medications, data, setData, errors }) {
     const medication = medications.find((item) => item.id === Number(data.medication_id));
 

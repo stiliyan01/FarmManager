@@ -10,7 +10,6 @@ return new class extends Migration
     {
         Schema::table('users', function (Blueprint $table) {
             $table->string('role')->default('owner')->after('email');
-            // Попълва се само за регистратор и инспектор – областта, за която отговарят.
             $table->foreignId('region_id')->nullable()->after('role')->constrained();
             $table->string('phone')->nullable()->after('region_id');
         });

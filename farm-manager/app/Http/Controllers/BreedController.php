@@ -7,7 +7,6 @@ use App\Models\Species;
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
 
-// Породите се добавят и преименуват от страницата „Видове и породи“.
 class BreedController extends Controller
 {
     public function store(Request $request, Species $species)

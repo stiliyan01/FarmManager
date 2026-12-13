@@ -10,8 +10,6 @@ use Illuminate\Support\Facades\Auth;
 use Illuminate\Validation\Rules\Password;
 use Inertia\Inertia;
 
-// Собственикът отваря линка от писмото и приема поканата.
-// Ако още няма акаунт, го създава тук. Ако има – първо влиза в него.
 class AcceptInvitationController extends Controller
 {
     public function show(Request $request, string $token)
@@ -20,12 +18,10 @@ class AcceptInvitationController extends Controller
         $user = $request->user();
         $hasAccount = User::where('email', $invitation->email)->exists();
 
-        // register – нов акаунт, login – трябва да влезе, accept – само потвърждава.
         $step = 'accept';
 
         if ($user === null && $hasAccount) {
             $step = 'login';
-            // След входа го връщаме обратно на поканата.
             redirect()->setIntendedUrl($request->url());
         }
 
@@ -57,7 +53,6 @@ class AcceptInvitationController extends Controller
         }
 
         if ($user === null) {
-            // Който вече има акаунт, трябва първо да влезе в него.
             if (User::where('email', $invitation->email)->exists()) {
                 return redirect()->route('login');
             }
@@ -85,7 +80,6 @@ class AcceptInvitationController extends Controller
             ->with('success', 'Поканата е приета. Вече сте собственик на „'.$invitation->farm->name.'“.');
     }
 
-    // Защо поканата не може да бъде приета. null – всичко е наред.
     private function problem(Invitation $invitation, ?User $user): ?string
     {
         if ($invitation->accepted_at !== null) {

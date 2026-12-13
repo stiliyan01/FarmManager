@@ -16,14 +16,12 @@ class AnimalSeeder extends Seeder
         $goat = Species::where('name', 'Коза')->first();
         $cattle = Species::where('name', 'Говедо')->first();
 
-        // Общо 150 животни
         $this->createHerd(Farm::where('name', 'Ферма Мадара')->first(), $sheep, 45);
         $this->createHerd(Farm::where('name', 'Козеферма Каспичан')->first(), $goat, 30);
         $this->createHerd(Farm::where('name', 'Кравеферма Нови пазар')->first(), $cattle, 25);
         $this->createHerd(Farm::where('name', 'Ферма Хан Крум')->first(), $sheep, 35);
         $this->createHerd(Farm::where('name', 'Ферма Хан Крум')->first(), $goat, 15);
 
-        // Едно продадено и едно умряло животно, за да има и такива статуси.
         $soldAnimal = Animal::where('group_name', 'Мъжки')->first();
         $soldAnimal->update([
             'status' => AnimalStatus::Sold,
@@ -37,7 +35,6 @@ class AnimalSeeder extends Seeder
             'notes' => 'Умряло след раждане.',
         ]);
 
-        // По-малките ферми в областта. Венец и Смядово още нямат животни.
         $this->createHerd(Farm::where('name', 'Ферма Ивански')->first(), $sheep, 12);
         $this->createHerd(Farm::where('name', 'Ферма Царев брод')->first(), $cattle, 8);
         $this->createHerd(Farm::where('name', 'Овцеферма Велики Преслав')->first(), $sheep, 15);
@@ -46,7 +43,6 @@ class AnimalSeeder extends Seeder
         $this->createHerd(Farm::where('name', 'Кравеферма Хитрино')->first(), $cattle, 6);
     }
 
-    // Създава стадо от един вид: възрастни животни и малко приплод от тях.
     private function createHerd(Farm $farm, Species $species, int $count): void
     {
         $youngCount = intdiv($count, 5);

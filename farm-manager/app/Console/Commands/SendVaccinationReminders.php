@@ -8,7 +8,6 @@ use App\Notifications\VaccinationReminder;
 use Illuminate\Console\Command;
 use Illuminate\Support\Facades\Notification;
 
-// Пуска се всеки ден от Scheduler-а (routes/console.php).
 class SendVaccinationReminders extends Command
 {
     protected $signature = 'reminders:vaccinations';

@@ -1,4 +1,3 @@
-// Цвят на етикета според вида на ветеринарния запис.
 export const eventTypeColors = {
     vaccination: 'green',
     treatment: 'amber',
@@ -6,7 +5,6 @@ export const eventTypeColors = {
     test: 'blue',
 };
 
-// Цвят на точката в историята на животното.
 export const eventDotColors = {
     vaccination: 'bg-green-700',
     treatment: 'bg-amber-600',
@@ -20,7 +18,6 @@ export const animalStatusColors = {
     dead: 'gray',
 };
 
-// Статус на фермата в списъка на ОДБХ.
 export const farmStatusColors = {
     active: 'green',
     without_vet: 'red',
@@ -38,7 +35,6 @@ export const inspectionResultColors = {
     violation: 'red',
 };
 
-// Оценката на ветеринаря в контролното табло.
 export const ratingColors = {
     ok: 'green',
     watch: 'amber',

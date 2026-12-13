@@ -50,7 +50,6 @@ test('email verification status is unchanged when the email address is unchanged
     expect($user->refresh()->email_verified_at)->not->toBeNull();
 });
 
-// Акаунтите не се трият – иначе биха изчезнали ветеринарните записи и историята на фермите.
 test('users cannot delete their own account', function () {
     $user = User::factory()->create();
 

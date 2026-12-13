@@ -2,9 +2,7 @@ import FormField from '@/components/form-field';
 import SelectInput from '@/components/select-input';
 import { Input } from '@/components/ui/input';
 
-// Полетата на потребителя – едни и същи при създаване и при редакция.
 export default function UserForm({ data, setData, errors, roles, regions, isNew }) {
-    // Област има само служителят на ОДБХ – регистратор или инспектор.
     const needsRegion = data.role === 'registrar' || data.role === 'inspector';
 
     return (

@@ -13,7 +13,6 @@ class UpdateVetEventRequest extends FormRequest
         return $this->user()->can('update', $this->route('vetEvent'));
     }
 
-    // Животното не се сменя – само данните на записа.
     public function rules(): array
     {
         return [

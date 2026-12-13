@@ -7,7 +7,6 @@ use App\Models\User;
 use Illuminate\Support\Str;
 use Inertia\Testing\AssertableInertia as Assert;
 
-// Покана за нова ферма без собственик.
 function makeInvitation(array $attributes = []): Invitation
 {
     $farm = Farm::factory()->create(['owner_id' => null]);

@@ -21,18 +21,14 @@ use App\Http\Controllers\VetDashboardController;
 use App\Http\Controllers\VetEventController;
 use Illuminate\Support\Facades\Route;
 
-// Началната страница води към таблото (а то – към входа, ако не си влязъл).
 Route::redirect('/', '/dashboard')->name('home');
 
-// Поканата към собственик се отваря и без вход – собственикът може още да няма акаунт.
 Route::get('invitations/{token}', [AcceptInvitationController::class, 'show'])->name('invitations.show');
 Route::post('invitations/{token}', [AcceptInvitationController::class, 'store'])->name('invitations.accept');
 
 Route::middleware('auth')->group(function () {
     Route::get('dashboard', [DashboardController::class, 'index'])->name('dashboard');
 
-    // Регистратор (и админ): регистрация на ферми, покани, назначаване на ветеринар.
-    // Тези маршрути са преди farms/{farm}, иначе „create“ би се приело за номер на ферма.
     Route::middleware('role:registrar,admin')->group(function () {
         Route::get('farms/create', [FarmController::class, 'create'])->name('farms.create');
         Route::post('farms', [FarmController::class, 'store'])->name('farms.store');
@@ -45,7 +41,6 @@ Route::middleware('auth')->group(function () {
 
     Route::get('farms', [FarmController::class, 'index'])->middleware('role:registrar,inspector,admin')->name('farms.index');
 
-    // Ферма, животни, ветеринарни записи и отчети. Кой какво вижда се решава в Policies.
     Route::get('farms/{farm}', [FarmController::class, 'show'])->name('farms.show');
     Route::get('farms/{farm}/animals', [AnimalController::class, 'index'])->name('farms.animals.index');
     Route::get('farms/{farm}/animals/create', [AnimalController::class, 'create'])->name('farms.animals.create');
@@ -70,13 +65,10 @@ Route::middleware('auth')->group(function () {
         ->whereIn('format', ['excel', 'pdf'])
         ->name('farms.reports.animals');
 
-    // Ветеринар
     Route::get('my-day', [VetDashboardController::class, 'index'])->middleware('role:vet')->name('vet.dashboard');
 
-    // Препаратите се виждат от ветеринаря (за справка) и от админа.
     Route::get('medications', [MedicationController::class, 'index'])->middleware('role:vet,admin')->name('medications.index');
 
-    // Инспектор
     Route::middleware('role:inspector')->group(function () {
         Route::get('control', [ControlController::class, 'index'])->name('control');
         Route::get('inspections/create', [InspectionController::class, 'create'])->name('inspections.create');
@@ -88,7 +80,6 @@ Route::middleware('auth')->group(function () {
 
     Route::get('inspections', [InspectionController::class, 'index'])->middleware('role:inspector,admin')->name('inspections.index');
 
-    // Администратор: потребители, номенклатури, ваксинационни схеми, журнал.
     Route::middleware('role:admin')->group(function () {
         Route::get('users', [UserController::class, 'index'])->name('users.index');
         Route::get('users/create', [UserController::class, 'create'])->name('users.create');

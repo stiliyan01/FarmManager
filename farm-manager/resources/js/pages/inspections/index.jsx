@@ -7,7 +7,6 @@ import AppLayout from '@/layouts/app-layout';
 import { inspectionResultColors } from '@/lib/colors';
 import { Head, Link, router } from '@inertiajs/react';
 
-// Проверките на ОДБХ – най-новите са най-горе.
 export default function InspectionIndex({ inspections, filters, canCreate }) {
     function changeResult(event) {
         router.get(route('inspections.index'), { result: event.target.value }, { preserveState: true });
@@ -54,7 +53,7 @@ export default function InspectionIndex({ inspections, filters, canCreate }) {
                         ))}
                     </div>
 
-                    <div className="bg-card hidden overflow-hidden rounded-lg border lg:block">
+                    <div className="bg-card relative hidden overflow-x-auto rounded-lg border lg:block">
                         <table className="w-full">
                             <thead>
                                 <tr className="text-muted-foreground border-b text-left text-xs">

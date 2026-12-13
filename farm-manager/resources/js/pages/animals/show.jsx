@@ -13,20 +13,26 @@ import { Head, Link } from '@inertiajs/react';
 import { useState } from 'react';
 
 const tabs = [
-    { key: 'history', title: 'Ветеринарна история' },
+    { key: 'history', title: 'Ветеринарна история', shortTitle: 'История' },
     { key: 'vaccinations', title: 'Ваксинации' },
     { key: 'weights', title: 'Тегло' },
     { key: 'offspring', title: 'Потомство' },
 ];
 
-// Профил на животно.
+function tabClass(isActive) {
+    if (isActive) {
+        return 'bg-card text-accent-foreground @lg:border-primary h-10 rounded-md px-3 font-semibold shadow-sm @lg:h-11 @lg:rounded-none @lg:border-b-2 @lg:bg-transparent @lg:px-3.5 @lg:whitespace-nowrap @lg:shadow-none';
+    }
+
+    return 'text-muted-foreground hover:text-foreground h-10 rounded-md px-3 @lg:h-11 @lg:rounded-none @lg:border-b-2 @lg:border-transparent @lg:px-3.5 @lg:whitespace-nowrap';
+}
+
 export default function AnimalShow({ farm, animal, quarantine, events, vaccinations, weights, offspring, canEdit, canAddVetEvent }) {
     const [activeTab, setActiveTab] = useState('history');
     const [isStatusFormOpen, setIsStatusFormOpen] = useState(false);
 
     const vaccinationEvents = events.filter((event) => event.type === 'vaccination');
 
-    // Напр. „Овца · Цигая · женско · 3 г. и 2 м.“ (породата може да липсва)
     const description = [animal.species, animal.breed, animal.sex_label, animal.age].filter(Boolean).join(' · ');
 
     return (
@@ -61,7 +67,6 @@ export default function AnimalShow({ farm, animal, quarantine, events, vaccinati
                         </Button>
                     )}
 
-                    {/* Правило 6: продадено или умряло животно не получава нови записи */}
                     {canAddVetEvent && animal.is_active && (
                         <Button asChild>
                             <Link href={route('farms.vet-events.create', { farm: farm.id, animal_id: animal.id })}>+ Нов запис</Link>
@@ -75,8 +80,11 @@ export default function AnimalShow({ farm, animal, quarantine, events, vaccinati
             {quarantine && <QuarantineBanner quarantine={quarantine} />}
 
             <div className="flex flex-wrap items-start gap-4">
-                <section className="bg-card min-w-0 flex-[2_1_480px] rounded-lg border px-4 pt-2 pb-5 sm:px-5">
-                    <div role="tablist" className="flex gap-1 overflow-x-auto border-b">
+                <section className="bg-card @container min-w-0 flex-[2_1_480px] rounded-lg border px-4 pt-2 pb-5 sm:px-5">
+                    <div
+                        role="tablist"
+                        className="bg-muted mt-2 grid grid-cols-2 gap-1 rounded-lg p-1 @lg:mt-0 @lg:flex @lg:rounded-none @lg:border-b @lg:bg-transparent @lg:p-0"
+                    >
                         {tabs.map((tab) => (
                             <button
                                 key={tab.key}
@@ -84,13 +92,16 @@ export default function AnimalShow({ farm, animal, quarantine, events, vaccinati
                                 role="tab"
                                 aria-selected={activeTab === tab.key}
                                 onClick={() => setActiveTab(tab.key)}
-                                className={
-                                    activeTab === tab.key
-                                        ? 'text-accent-foreground border-primary h-11 border-b-2 px-3.5 font-semibold whitespace-nowrap'
-                                        : 'text-muted-foreground h-11 border-b-2 border-transparent px-3.5 whitespace-nowrap'
-                                }
+                                className={tabClass(activeTab === tab.key)}
                             >
-                                {tab.title}
+                                {tab.shortTitle ? (
+                                    <>
+                                        <span className="@lg:hidden">{tab.shortTitle}</span>
+                                        <span className="hidden @lg:inline">{tab.title}</span>
+                                    </>
+                                ) : (
+                                    tab.title
+                                )}
                             </button>
                         ))}
                     </div>

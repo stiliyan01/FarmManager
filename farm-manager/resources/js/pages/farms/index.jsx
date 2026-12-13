@@ -12,7 +12,6 @@ const filterButtons = [
     { value: 'without_owner', label: 'Без собственик' },
 ];
 
-// Животновъдните обекти – за регистратора и инспектора в тяхната област, за админа – всички.
 export default function FarmIndex({ farms, farmsCount, regionName, filters, canCreate, canManage }) {
     function applyFilters(changes) {
         router.get(route('farms.index'), { ...filters, ...changes }, { preserveState: true });

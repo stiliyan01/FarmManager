@@ -1,7 +1,6 @@
 import Pill from '@/components/pill';
 import { ratingColors } from '@/lib/colors';
 
-// Лентата „Изпълнение на програмата“ – зелена, кехлибарена или червена според оценката.
 const barColors = {
     ok: 'bg-green-700',
     watch: 'bg-amber-600',
@@ -16,7 +15,6 @@ function percentText(percent) {
     return `${percent}%`;
 }
 
-// „Изпълнение по ветеринар“ на контролното табло: на телефон – карти, на широк екран – таблица.
 export default function VetPerformance({ vets }) {
     if (vets.length === 0) {
         return <p className="text-muted-foreground">В областта още няма назначени ветеринари.</p>;

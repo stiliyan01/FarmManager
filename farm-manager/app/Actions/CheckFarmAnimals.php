@@ -6,9 +6,6 @@ use App\Enums\AnimalStatus;
 use App\Models\Farm;
 use App\Models\VaccinationScheme;
 
-// Преглед на активните животни във фермата: кои са под карантина, кои имат
-// просрочена ваксинация и кои ваксинации предстоят в следващите 14 дни.
-// Ползва се от таблата на собственика, ветеринаря и инспектора и от напомнянията.
 class CheckFarmAnimals
 {
     public function __construct(private CalculateVaccinationDueDates $calculateVaccinationDueDates) {}
@@ -72,7 +69,6 @@ class CheckFarmAnimals
             }
         }
 
-        // Първо животните, чиято карантина изтича най-скоро.
         usort($quarantined, fn ($a, $b) => $a['days_left'] <=> $b['days_left']);
 
         return [
@@ -80,7 +76,6 @@ class CheckFarmAnimals
             'quarantined' => $quarantined,
             'overdue' => $overdue,
             'upcoming' => $upcoming,
-            // Изпълнение на програмата: колко от задължителните ваксинации са в срок.
             'vaccinations_total' => $vaccinationsTotal,
             'vaccinations_on_time' => $vaccinationsOnTime,
         ];

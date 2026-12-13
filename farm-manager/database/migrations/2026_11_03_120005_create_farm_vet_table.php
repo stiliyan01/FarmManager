@@ -8,14 +8,13 @@ return new class extends Migration
 {
     public function up(): void
     {
-        // История на назначенията: старите редове не се трият, а се затварят с valid_to.
         Schema::create('farm_vet', function (Blueprint $table) {
             $table->id();
             $table->foreignId('farm_id')->constrained();
             $table->foreignId('vet_id')->constrained('users');
             $table->foreignId('assigned_by')->constrained('users');
             $table->date('valid_from');
-            $table->date('valid_to')->nullable(); // null = назначението е активно
+            $table->date('valid_to')->nullable();
             $table->timestamps();
         });
     }

@@ -27,7 +27,6 @@ class StoreVetEventRequest extends FormRequest
             'diagnosis' => ['nullable', 'string', 'max:255'],
             'notes' => ['nullable', 'string', 'max:1000'],
             'animal_ids' => ['required', 'array', 'min:1'],
-            // Правило 6: записи се правят само за активни животни от същата ферма.
             'animal_ids.*' => [
                 Rule::exists('animals', 'id')
                     ->where('farm_id', $farm->id)

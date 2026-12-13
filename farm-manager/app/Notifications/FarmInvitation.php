@@ -6,7 +6,6 @@ use App\Models\Invitation;
 use Illuminate\Notifications\Messages\MailMessage;
 use Illuminate\Notifications\Notification;
 
-// Писмото с поканата към собственика на нова ферма.
 class FarmInvitation extends Notification
 {
     public function __construct(private Invitation $invitation) {}

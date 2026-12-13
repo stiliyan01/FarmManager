@@ -18,7 +18,6 @@ use Inertia\Inertia;
 
 class VetEventController extends Controller
 {
-    // Всички ветеринарни записи във фермата – виждат ги всички, които виждат фермата.
     public function index(Request $request, Farm $farm)
     {
         Gate::authorize('view', $farm);
@@ -74,7 +73,6 @@ class VetEventController extends Controller
     {
         Gate::authorize('create', [VetEvent::class, $farm]);
 
-        // Само активните животни – продадени и умрели не получават нови записи (правило 6).
         $animals = $farm->animals()
             ->where('status', AnimalStatus::Active)
             ->with('species')
@@ -102,7 +100,6 @@ class VetEventController extends Controller
             'animals' => $animalOptions,
             'medications' => $this->medications(),
             'types' => VetEventType::options(),
-            // От профила на животно то идва избрано.
             'selectedAnimalId' => $request->integer('animal_id') ?: null,
         ]);
     }
@@ -111,7 +108,6 @@ class VetEventController extends Controller
     {
         $count = $createVetEvents->handle($farm, $request->user(), $request->validated());
 
-        // Запис за едно животно – обратно в профила му. Масов запис – към списъка със записите.
         if ($count === 1) {
             return redirect()
                 ->route('animals.show', $request->validated('animal_ids')[0])
@@ -150,11 +146,9 @@ class VetEventController extends Controller
     {
         $data = $request->validated();
 
-        // Препаратът или датата може да са сменени – карантината се смята наново.
         $medication = Medication::find($data['medication_id'] ?? null);
         $withdrawalDates = $calculateWithdrawalDates->handle($medication, Carbon::parse($data['event_date']));
 
-        // Старите и новите стойности отиват в журнала (LogsActivity във VetEvent).
         $vetEvent->update([...$data, ...$withdrawalDates]);
 
         return redirect()
@@ -173,7 +167,6 @@ class VetEventController extends Controller
             ->with('success', 'Записът е изтрит.');
     }
 
-    // Препаратите с карантинните срокове – формата ги показва, щом се избере препарат.
     private function medications()
     {
         return Medication::orderBy('name')->get(['id', 'name', 'withdrawal_milk_days', 'withdrawal_meat_days']);

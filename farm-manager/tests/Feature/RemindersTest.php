@@ -28,10 +28,8 @@ test('vet and owner get a reminder when a vaccination is overdue', function () {
     $farm = Farm::factory()->create(['owner_id' => $owner->id]);
     FarmVet::factory()->create(['farm_id' => $farm->id, 'vet_id' => $vet->id]);
 
-    // Никога неваксинирано – просрочено.
     Animal::factory()->create(['farm_id' => $farm->id, 'species_id' => $sheep->id]);
 
-    // Ферма без животни – няма за какво да се напомня.
     $calmOwner = User::factory()->create();
     Farm::factory()->create(['owner_id' => $calmOwner->id]);
 

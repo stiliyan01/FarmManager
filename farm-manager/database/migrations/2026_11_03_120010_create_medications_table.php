@@ -12,7 +12,6 @@ return new class extends Migration
             $table->id();
             $table->string('name');
             $table->string('active_substance')->nullable();
-            // Карантинен срок в дни – колко дни след третирането не се ползва мляко / месо.
             $table->unsignedSmallInteger('withdrawal_milk_days')->default(0);
             $table->unsignedSmallInteger('withdrawal_meat_days')->default(0);
             $table->timestamps();

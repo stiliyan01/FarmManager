@@ -1,4 +1,3 @@
-// Карта с едно голямо число в горната част на таблата.
 export default function StatCard({ label, value, note, valueColor = '' }) {
     return (
         <div className="bg-card rounded-lg border px-4 py-3.5 sm:px-5 sm:py-4">

@@ -7,7 +7,6 @@ import VetEventList from '@/components/vet-event/vet-event-list';
 import AppLayout from '@/layouts/app-layout';
 import { Head, Link, router } from '@inertiajs/react';
 
-// Всички ветеринарни записи във фермата – най-новите са най-горе.
 export default function VetEventIndex({ farm, events, types, filters, canCreate }) {
     function applyFilters(changes) {
         router.get(route('farms.vet-events.index', farm.id), { ...filters, ...changes }, { preserveState: true });

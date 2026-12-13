@@ -2,7 +2,6 @@
 
 use App\Models\VetEvent;
 
-// Правило 3: записът е закъснял, ако е въведен повече от 7 дни след мероприятието.
 test('a record entered more than 7 days after the event is late', function () {
     $event = new VetEvent(['event_date' => today()->subDays(10)]);
     $event->created_at = now();

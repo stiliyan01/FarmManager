@@ -4,7 +4,6 @@ namespace App\Actions;
 
 use App\Models\Region;
 
-// Обобщение по ферми за една област – за контролното табло на инспектора и за отчета по област.
 class SummarizeRegion
 {
     public function __construct(private CheckFarmAnimals $checkFarmAnimals) {}
@@ -21,7 +20,6 @@ class SummarizeRegion
         foreach ($farms as $farm) {
             $check = $this->checkFarmAnimals->handle($farm);
 
-            // Правило 3: записите, въведени повече от 7 дни след мероприятието.
             $lateEvents = [];
             foreach ($farm->vetEvents as $event) {
                 if ($event->isLate()) {

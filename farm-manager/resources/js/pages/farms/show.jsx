@@ -10,7 +10,6 @@ import { Button } from '@/components/ui/button';
 import AppLayout from '@/layouts/app-layout';
 import { Head, Link, router } from '@inertiajs/react';
 
-// Табло на фермата. Вижда се от всички роли – бутоните горе зависят от това какво може потребителят.
 export default function FarmShow({
     farm,
     myFarms,
@@ -34,7 +33,6 @@ export default function FarmShow({
             <Head title={farm.name} />
 
             <PageHeader title={farm.name} subtitle={`Рег. № ${farm.reg_number} · ${farm.settlement} · обл. ${farm.region}`}>
-                {/* Собственик или ветеринар с няколко ферми превключва между тях */}
                 {myFarms.length > 1 && (
                     <SelectInput value={farm.id} onChange={switchFarm} aria-label="Избери ферма" className="sm:w-auto">
                         {myFarms.map((myFarm) => (
@@ -77,12 +75,12 @@ export default function FarmShow({
                 <StatCard label="Просрочени ваксинации" value={stats.overdue} note="животни" valueColor="text-red-800" />
             </section>
 
-            <div className="mb-6 grid items-start gap-4 lg:grid-cols-5">
-                <Panel title="Изисква внимание" className="lg:col-span-2">
+            <div className="mb-6 grid items-start gap-4 xl:grid-cols-5">
+                <Panel title="Изисква внимание" className="xl:col-span-2">
                     <AttentionList overdueAnimals={overdueAnimals} quarantinedAnimals={quarantinedAnimals} />
                 </Panel>
 
-                <Panel className="min-w-0 lg:col-span-3">
+                <Panel className="min-w-0 xl:col-span-3">
                     <div className="mb-3 flex items-baseline justify-between gap-3">
                         <h2 className="text-base font-semibold">Последни ветеринарни записи</h2>
                         <Link href={route('farms.vet-events.index', farm.id)} className="text-primary text-[13px] font-medium whitespace-nowrap">
@@ -93,7 +91,7 @@ export default function FarmShow({
                 </Panel>
             </div>
 
-            <div className="grid gap-4 md:grid-cols-2">
+            <div className="grid gap-4 lg:grid-cols-2">
                 <CurrentVetCard vet={currentVet} />
                 <LastInspectionCard inspection={lastInspection} />
             </div>

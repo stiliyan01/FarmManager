@@ -6,7 +6,6 @@ use App\Models\Farm;
 use Illuminate\Notifications\Messages\MailMessage;
 use Illuminate\Notifications\Notification;
 
-// Ежедневното напомняне до ветеринаря и собственика за ваксинациите във фермата.
 class VaccinationReminder extends Notification
 {
     public function __construct(

@@ -14,7 +14,6 @@ class InspectionPolicy
         return $user->can('view', $inspection->farm);
     }
 
-    // Проверка прави само инспектор от областта на фермата.
     public function create(User $user, Farm $farm): bool
     {
         return $user->role === Role::Inspector && $farm->region_id === $user->region_id;

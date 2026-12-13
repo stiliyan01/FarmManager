@@ -7,7 +7,6 @@ use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
 use Inertia\Inertia;
 
-// Номенклатура „Видове и породи“ – само за администратора.
 class SpeciesController extends Controller
 {
     public function index()

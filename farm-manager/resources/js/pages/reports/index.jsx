@@ -7,8 +7,6 @@ import AppLayout from '@/layouts/app-layout';
 import { Head, usePage } from '@inertiajs/react';
 import { useState } from 'react';
 
-// Отчетите на фермата за изтегляне – Excel или PDF.
-// Връзките са обикновени <a>, защото отговорът е файл, а не страница.
 export default function ReportIndex({ farm, defaultFrom, defaultTo }) {
     const { errors } = usePage().props;
     const [from, setFrom] = useState(defaultFrom);

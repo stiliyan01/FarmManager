@@ -23,7 +23,6 @@ class VetEventSeeder extends Seeder
         $farms = Farm::with('activeVetAssignment.vet')->get();
 
         foreach ($farms as $farm) {
-            // Ферма без ветеринар или без животни още няма записи.
             if ($farm->activeVetAssignment === null || $farm->animals()->doesntExist()) {
                 continue;
             }
@@ -39,7 +38,6 @@ class VetEventSeeder extends Seeder
         $this->addLateRecords();
     }
 
-    // Масова ваксинация по задължителните схеми – един общ batch_id за цялата група.
     private function vaccinateFarm(Farm $farm, User $vet): void
     {
         $schemes = VaccinationScheme::where('mandatory', true)->with('medication')->get();
@@ -56,13 +54,11 @@ class VetEventSeeder extends Seeder
 
             $eventDate = today()->subDays(fake()->numberBetween(30, 150));
 
-            // Тук антраксът е ваксиниран преди почти година – следващата ваксинация предстои до дни.
             $dueSoonFarms = ['Козеферма Каспичан', 'Кравеферма Нови пазар', 'Кравеферма Хитрино'];
             if (in_array($farm->name, $dueSoonFarms) && $scheme->name === 'Антракс') {
                 $eventDate = today()->subDays(fake()->numberBetween(354, 361));
             }
 
-            // В Хан Крум ваксинацията е пропусната – ще излезе като просрочена.
             if ($farm->name === 'Ферма Хан Крум') {
                 $eventDate = today()->subDays(400);
             }
@@ -70,7 +66,6 @@ class VetEventSeeder extends Seeder
             $batchId = (string) Str::uuid();
 
             foreach ($animals as $animal) {
-                // Малките, родени след ваксинацията, още не са ваксинирани.
                 if ($animal->birth_date > $eventDate) {
                     continue;
                 }
@@ -83,7 +78,6 @@ class VetEventSeeder extends Seeder
         }
     }
 
-    // Няколко лечения през последния месец – част от животните още са под карантина.
     private function treatSomeAnimals(Farm $farm, User $vet): void
     {
         $treatments = [
@@ -132,7 +126,6 @@ class VetEventSeeder extends Seeder
         ]);
     }
 
-    // Записи от стари ветеринари – остават видими за собственика и инспектора.
     private function addRecordsFromPreviousVets(): void
     {
         $endedAssignments = FarmVet::whereNotNull('valid_to')->with('vet')->get();
@@ -148,7 +141,6 @@ class VetEventSeeder extends Seeder
         }
     }
 
-    // Два записа, въведени със закъснение – сигнал за инспектора (повече от 7 дни след прегледа).
     private function addLateRecords(): void
     {
         $assignment = FarmVet::whereNull('valid_to')->with('vet')->first();
@@ -183,7 +175,6 @@ class VetEventSeeder extends Seeder
 
         $event = new VetEvent(array_merge($data, $extra));
 
-        // Ветеринарят въвежда записа в деня на процедурата.
         $event->created_at = $eventDate;
         $event->save();
 

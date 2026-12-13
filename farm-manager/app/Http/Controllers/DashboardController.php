@@ -6,7 +6,6 @@ use App\Enums\Role;
 use Illuminate\Http\Request;
 use Inertia\Inertia;
 
-// След вход всеки отива на своето табло.
 class DashboardController extends Controller
 {
     public function index(Request $request)
@@ -29,14 +28,12 @@ class DashboardController extends Controller
             return redirect()->route('users.index');
         }
 
-        // Собственикът отива направо на таблото на (първата) си ферма.
         $farm = $user->ownedFarms()->orderBy('name')->first();
 
         if ($farm !== null) {
             return redirect()->route('farms.show', $farm);
         }
 
-        // Собственик, който още няма ферма.
         return Inertia::render('dashboard');
     }
 }

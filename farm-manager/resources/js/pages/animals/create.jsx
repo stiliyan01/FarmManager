@@ -3,11 +3,11 @@ import Panel from '@/components/panel';
 import SelectInput from '@/components/select-input';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
+import { Textarea } from '@/components/ui/textarea';
 import AppLayout from '@/layouts/app-layout';
 import { Head, Link, useForm } from '@inertiajs/react';
 
 export default function AnimalCreate({ farm, species, mothers, motherId }) {
-    // При „Регистрирай раждане“ майката е избрана предварително – взимаме вида от нея.
     const preselectedMother = mothers.find((mother) => mother.id === motherId);
 
     const { data, setData, post, processing, errors } = useForm({
@@ -25,7 +25,6 @@ export default function AnimalCreate({ farm, species, mothers, motherId }) {
     const breeds = selectedSpecies ? selectedSpecies.breeds : [];
     const mothersOfSpecies = mothers.filter((mother) => mother.species_id === Number(data.species_id));
 
-    // При смяна на вида породата и майката вече не важат.
     function changeSpecies(speciesId) {
         setData({ ...data, species_id: speciesId, breed_id: '', mother_id: '' });
     }
@@ -40,13 +39,18 @@ export default function AnimalCreate({ farm, species, mothers, motherId }) {
             <Head title="Добави животно" />
 
             <div className="text-muted-foreground mb-4 text-[13px]">
+                <Link href={route('farms.show', farm.id)} className="text-primary">
+                    {farm.name}
+                </Link>
+                {' / '}
                 <Link href={route('farms.animals.index', farm.id)} className="text-primary">
                     Животни
-                </Link>{' '}
-                / Ново животно
+                </Link>
+                {' / '}
+                Ново животно
             </div>
 
-            <h1 className="mb-6 text-[28px] font-bold tracking-tight">Добави животно</h1>
+            <h1 className="mb-6 text-2xl font-bold tracking-tight md:text-[28px]">Добави животно</h1>
 
             <Panel className="max-w-2xl">
                 <form onSubmit={submit} className="grid gap-5">
@@ -124,13 +128,7 @@ export default function AnimalCreate({ farm, species, mothers, motherId }) {
                     </div>
 
                     <FormField label="Бележки" htmlFor="notes" error={errors.notes}>
-                        <textarea
-                            id="notes"
-                            rows={3}
-                            value={data.notes}
-                            onChange={(event) => setData('notes', event.target.value)}
-                            className="border-input focus-visible:ring-ring rounded-md border bg-white px-3 py-2 focus-visible:ring-2 focus-visible:outline-hidden"
-                        />
+                        <Textarea id="notes" rows={3} value={data.notes} onChange={(event) => setData('notes', event.target.value)} />
                     </FormField>
 
                     <div className="flex gap-2.5">

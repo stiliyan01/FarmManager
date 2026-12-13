@@ -19,7 +19,6 @@ test('owner cannot view another owner\'s farm', function () {
     expect($owner->can('view', $otherFarm))->toBeFalse();
 });
 
-// Ключовото правило: ветеринарят вижда само фермите, към които е назначен.
 test('vet can view a farm with an active assignment', function () {
     $vet = User::factory()->vet()->create();
     $farm = Farm::factory()->create();

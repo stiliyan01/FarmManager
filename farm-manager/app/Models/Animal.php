@@ -38,7 +38,6 @@ class Animal extends Model
         ];
     }
 
-    // Добавяне на животно и смяна на статус отиват в журнала.
     public function getActivitylogOptions(): LogOptions
     {
         return LogOptions::defaults()
@@ -67,7 +66,6 @@ class Animal extends Model
         return $this->belongsTo(Animal::class, 'mother_id');
     }
 
-    // Малките на това животно (когато то е майка).
     public function offspring(): HasMany
     {
         return $this->hasMany(Animal::class, 'mother_id');
@@ -97,7 +95,6 @@ class Animal extends Model
         return 'мъжко';
     }
 
-    // Възрастта като текст, напр. „3 г. и 2 м.“
     public function ageText(): string
     {
         if ($this->birth_date === null) {
@@ -115,20 +112,16 @@ class Animal extends Model
         return $years.' г. и '.$months.' м.';
     }
 
-    // Най-късната дата за мляко от всички записи (може и да е минала).
     public function milkWithdrawalUntil(): ?Carbon
     {
         return $this->vetEvents->max('milk_withdrawal_until');
     }
 
-    // Най-късната дата за месо от всички записи (може и да е минала).
     public function meatWithdrawalUntil(): ?Carbon
     {
         return $this->vetEvents->max('meat_withdrawal_until');
     }
 
-    // Правило 1: до кога животното е под карантина – по-късната от двете дати.
-    // Връща null, ако животното не е под карантина.
     public function quarantineUntil(): ?Carbon
     {
         $milkUntil = $this->milkWithdrawalUntil();

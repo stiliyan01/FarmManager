@@ -19,7 +19,6 @@ class FarmVetFactory extends Factory
         ];
     }
 
-    // Старо назначение, което вече е приключило.
     public function ended(): static
     {
         return $this->state(['valid_to' => now()->subMonth()]);

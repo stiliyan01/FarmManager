@@ -2,7 +2,6 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { useState } from 'react';
 
-// Поле за търсене. Търси при Enter или при натискане на бутона.
 export default function SearchForm({ value, placeholder, onSearch }) {
     const [text, setText] = useState(value ?? '');
 

@@ -1,4 +1,3 @@
-// Малък цветен етикет, напр. за статус или вид на запис.
 const colorClasses = {
     green: 'bg-green-100 text-green-800',
     amber: 'bg-amber-100 text-amber-800',
@@ -8,5 +7,9 @@ const colorClasses = {
 };
 
 export default function Pill({ color = 'gray', children }) {
-    return <span className={`inline-block rounded-full px-2.5 py-0.5 text-xs font-semibold ${colorClasses[color]}`}>{children}</span>;
+    return (
+        <span className={`inline-block shrink-0 rounded-full px-2.5 py-0.5 text-xs font-semibold whitespace-nowrap ${colorClasses[color]}`}>
+            {children}
+        </span>
+    );
 }

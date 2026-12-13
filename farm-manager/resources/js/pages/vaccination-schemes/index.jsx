@@ -5,7 +5,6 @@ import { Button } from '@/components/ui/button';
 import AppLayout from '@/layouts/app-layout';
 import { Head, Link } from '@inertiajs/react';
 
-// Ваксинационните схеми – по задължителните се смятат предстоящите и просрочените ваксинации.
 export default function VaccinationSchemeIndex({ schemes }) {
     return (
         <AppLayout>
@@ -42,7 +41,7 @@ export default function VaccinationSchemeIndex({ schemes }) {
                         ))}
                     </div>
 
-                    <div className="bg-card hidden overflow-hidden rounded-lg border lg:block">
+                    <div className="bg-card relative hidden overflow-x-auto rounded-lg border lg:block">
                         <table className="w-full">
                             <thead>
                                 <tr className="text-muted-foreground border-b text-left text-xs">

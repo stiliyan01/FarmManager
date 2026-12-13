@@ -1,3 +1,4 @@
+import CopyLinkButton from '@/components/copy-link-button';
 import FormField from '@/components/form-field';
 import Panel from '@/components/panel';
 import Pill from '@/components/pill';
@@ -6,7 +7,6 @@ import { Input } from '@/components/ui/input';
 import { invitationStatusColors } from '@/lib/colors';
 import { useForm } from '@inertiajs/react';
 
-// Собственикът на фермата или – докато го няма – поканите към него.
 export default function OwnerPanel({ farm, owner, invitations }) {
     const { data, setData, post, processing, errors, reset } = useForm({ email: '' });
 
@@ -50,13 +50,16 @@ export default function OwnerPanel({ farm, owner, invitations }) {
                                     <div className="text-muted-foreground mt-1 text-[13px]">
                                         Валидна до {invitation.expires_at}. Линкът от писмото:
                                     </div>
-                                    <Input
-                                        readOnly
-                                        value={invitation.url}
-                                        onFocus={(event) => event.target.select()}
-                                        aria-label="Линк към поканата"
-                                        className="mt-1.5 h-9 text-xs md:text-xs"
-                                    />
+                                    <div className="mt-1.5 flex flex-wrap gap-2">
+                                        <Input
+                                            readOnly
+                                            value={invitation.url}
+                                            onFocus={(event) => event.target.select()}
+                                            aria-label="Линк към поканата"
+                                            className="h-9 min-w-0 flex-1 basis-48 text-xs md:text-xs"
+                                        />
+                                        <CopyLinkButton url={invitation.url} />
+                                    </div>
                                 </>
                             )}
                         </li>

@@ -6,8 +6,6 @@ use Closure;
 use Illuminate\Http\Request;
 use Symfony\Component\HttpFoundation\Response;
 
-// Пуска само потребители с една от изброените роли.
-// Пример: Route::middleware('role:registrar,admin')
 class EnsureUserHasRole
 {
     public function handle(Request $request, Closure $next, string ...$roles): Response

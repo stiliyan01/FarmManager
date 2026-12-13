@@ -10,13 +10,13 @@ import AnimalPicker from '@/components/vet-event/animal-picker';
 import MedicationFields from '@/components/vet-event/medication-fields';
 import TypePicker from '@/components/vet-event/type-picker';
 import AppLayout from '@/layouts/app-layout';
+import { today } from '@/lib/utils';
 import { Head, Link, router, useForm } from '@inertiajs/react';
 
-// Нов ветеринарен запис – за едно животно или за цяла група (масов запис).
 export default function VetEventCreate({ farm, myFarms, animals, medications, types, selectedAnimalId }) {
     const { data, setData, post, processing, errors } = useForm({
         type: 'vaccination',
-        event_date: new Date().toISOString().slice(0, 10), // днешна дата
+        event_date: today(),
         animal_ids: selectedAnimalId ? [selectedAnimalId] : [],
         medication_id: '',
         dose: '',
@@ -24,10 +24,11 @@ export default function VetEventCreate({ farm, myFarms, animals, medications, ty
         notes: '',
     });
 
-    // Препарат има само при ваксинация и лечение.
     const needsMedication = data.type === 'vaccination' || data.type === 'treatment';
+    const cancelUrl = animals.some((animal) => animal.id === selectedAnimalId)
+        ? route('animals.show', selectedAnimalId)
+        : route('farms.show', farm.id);
 
-    // Грешка за някое от избраните животни идва като animal_ids.0, animal_ids.1 …
     let animalsError = errors.animal_ids;
     for (const key in errors) {
         if (key.startsWith('animal_ids.')) {
@@ -61,10 +62,22 @@ export default function VetEventCreate({ farm, myFarms, animals, medications, ty
         <AppLayout farm={farm}>
             <Head title="Нов запис" />
 
-            <Panel className="max-w-3xl">
-                <h1 className="text-2xl font-bold tracking-tight">Нов ветеринарен запис</h1>
-                <p className="text-muted-foreground mt-1 mb-6">Записът се вижда от собственика и от инспектора на ОДБХ.</p>
+            <div className="text-muted-foreground mb-4 text-[13px]">
+                <Link href={route('farms.show', farm.id)} className="text-primary">
+                    {farm.name}
+                </Link>
+                {' / '}
+                <Link href={route('farms.vet-events.index', farm.id)} className="text-primary">
+                    Ветеринарни записи
+                </Link>
+                {' / '}
+                Нов запис
+            </div>
 
+            <h1 className="text-2xl font-bold tracking-tight md:text-[28px]">Нов ветеринарен запис</h1>
+            <p className="text-muted-foreground mt-1 mb-6">Записът се вижда от собственика и от инспектора на ОДБХ.</p>
+
+            <Panel className="max-w-3xl">
                 <form onSubmit={submit} className="grid gap-6">
                     <TypePicker types={types} value={data.type} onChange={changeType} error={errors.type} />
 
@@ -110,12 +123,12 @@ export default function VetEventCreate({ farm, myFarms, animals, medications, ty
                         <Textarea id="notes" rows={3} value={data.notes} onChange={(event) => setData('notes', event.target.value)} />
                     </FormField>
 
-                    <div className="flex flex-wrap justify-end gap-2.5">
-                        <Button variant="outline" asChild>
-                            <Link href={route('farms.show', farm.id)}>Откажи</Link>
-                        </Button>
+                    <div className="flex flex-wrap gap-2.5">
                         <Button type="submit" disabled={processing}>
                             {submitText}
+                        </Button>
+                        <Button variant="outline" asChild>
+                            <Link href={cancelUrl}>Откажи</Link>
                         </Button>
                     </div>
                 </form>

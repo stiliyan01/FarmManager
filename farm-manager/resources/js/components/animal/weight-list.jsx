@@ -1,13 +1,13 @@
 import FormField from '@/components/form-field';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
+import { today } from '@/lib/utils';
 import { useForm } from '@inertiajs/react';
 
-// Разделът „Тегло“: формуляр за ново измерване и списък с досегашните.
 export default function WeightList({ animal, weights, canEdit }) {
     const { data, setData, post, processing, errors, reset } = useForm({
         weight_kg: '',
-        measured_at: new Date().toISOString().slice(0, 10), // днешна дата
+        measured_at: today(),
     });
 
     function submit(event) {
@@ -21,7 +21,7 @@ export default function WeightList({ animal, weights, canEdit }) {
     return (
         <div className="mt-4">
             {canEdit && animal.is_active && (
-                <form onSubmit={submit} className="mb-5 flex flex-wrap items-end gap-2.5">
+                <form onSubmit={submit} className="mb-5 grid gap-3 sm:flex sm:flex-wrap sm:items-end sm:gap-2.5">
                     <FormField label="Тегло (кг)" htmlFor="weight_kg" error={errors.weight_kg}>
                         <Input
                             id="weight_kg"
@@ -29,7 +29,7 @@ export default function WeightList({ animal, weights, canEdit }) {
                             step="0.1"
                             value={data.weight_kg}
                             onChange={(event) => setData('weight_kg', event.target.value)}
-                            className="w-32"
+                            className="sm:w-32"
                         />
                     </FormField>
                     <FormField label="Дата" htmlFor="measured_at" error={errors.measured_at}>
@@ -40,7 +40,7 @@ export default function WeightList({ animal, weights, canEdit }) {
                             onChange={(event) => setData('measured_at', event.target.value)}
                         />
                     </FormField>
-                    <Button type="submit" disabled={processing}>
+                    <Button type="submit" disabled={processing} className="justify-self-start">
                         Запиши тегло
                     </Button>
                 </form>

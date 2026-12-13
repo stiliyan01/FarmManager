@@ -13,7 +13,7 @@ return new class extends Migration
             $table->foreignId('farm_id')->constrained();
             $table->foreignId('animal_id')->constrained();
             $table->foreignId('vet_id')->constrained('users');
-            $table->string('type'); // vaccination / treatment / exam / test
+            $table->string('type');
             $table->foreignId('medication_id')->nullable()->constrained();
             $table->string('dose')->nullable();
             $table->date('event_date');
@@ -21,7 +21,6 @@ return new class extends Migration
             $table->text('notes')->nullable();
             $table->date('milk_withdrawal_until')->nullable();
             $table->date('meat_withdrawal_until')->nullable();
-            // Общ номер за масов запис – когато една и съща процедура е за група животни.
             $table->uuid('batch_id')->nullable()->index();
             $table->timestamps();
         });

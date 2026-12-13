@@ -21,7 +21,6 @@ test('owner downloads the vet records for a period as Excel and PDF', function (
 
     $this->actingAs($owner)->get(route('farms.reports.vet-events', ['farm' => $farm, 'format' => 'excel', ...$period]));
 
-    // Само записът от избрания период.
     Excel::assertDownloaded('veterinarni-zapisi-9700-0011.xlsx', function (ReportExport $export) {
         return count($export->array()) === 1;
     });

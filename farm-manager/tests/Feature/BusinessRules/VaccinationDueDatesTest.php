@@ -6,7 +6,6 @@ use App\Models\Animal;
 use App\Models\VaccinationScheme;
 use App\Models\VetEvent;
 
-// Помощна функция: животно с дадени ветеринарни записи (без база данни).
 function animalWithEvents(array $events): Animal
 {
     $animal = new Animal(['species_id' => 1]);

@@ -1,6 +1,5 @@
 import { Link } from '@inertiajs/react';
 
-// Първите няколко ушни марки като връзки към профила, а за останалите – „и още N“.
 export default function AnimalLinks({ animals, limit = 5 }) {
     const shownAnimals = animals.slice(0, limit);
     const hiddenCount = animals.length - shownAnimals.length;

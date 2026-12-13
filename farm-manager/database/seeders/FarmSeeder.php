@@ -61,7 +61,6 @@ class FarmSeeder extends Seeder
             'capacity' => 70,
         ]);
 
-        // Нова ферма – собственикът още не е приел поканата.
         $smyadovo = Farm::create([
             'region_id' => $shumen->id,
             'reg_number' => '9700-0058',
@@ -79,7 +78,6 @@ class FarmSeeder extends Seeder
             'expires_at' => now()->addDays(7),
         ]);
 
-        // Назначения на ветеринари
         FarmVet::create([
             'farm_id' => $madara->id,
             'vet_id' => $vetIvan->id,
@@ -101,7 +99,6 @@ class FarmSeeder extends Seeder
             'valid_from' => today()->subYear(),
         ]);
 
-        // В Каспичан ветеринарят е сменен: д-р Димитрова е до преди 5 месеца, след това д-р Петров.
         $changeDate = today()->subMonths(5);
 
         FarmVet::create([
@@ -122,8 +119,6 @@ class FarmSeeder extends Seeder
         $this->createSmallerFarms($shumen, $registrar, $vetIvan, $vetMaria);
     }
 
-    // По-малките ферми в областта – за да е пълен списъкът на регистратора и инспектора.
-    // Могила е без ветеринар, а Венец още чака собственика да приеме поканата.
     private function createSmallerFarms(Region $region, User $registrar, User $vetIvan, User $vetMaria): void
     {
         $farms = [

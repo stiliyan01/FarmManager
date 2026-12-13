@@ -41,19 +41,16 @@ export default function VaccinationSchemeEdit({ scheme, species, medications }) 
                 <form onSubmit={submit} className="grid gap-5">
                     <SchemeForm data={data} setData={setData} errors={errors} species={species} medications={medications} />
 
-                    <div className="flex flex-wrap justify-between gap-2.5">
-                        <Button type="button" variant="outline" onClick={deleteScheme} className="text-red-700">
+                    <div className="flex flex-wrap gap-2.5">
+                        <Button type="submit" disabled={processing}>
+                            Запази
+                        </Button>
+                        <Button variant="outline" asChild>
+                            <Link href={route('vaccination-schemes.index')}>Откажи</Link>
+                        </Button>
+                        <Button type="button" variant="outline" onClick={deleteScheme} className="text-red-700 hover:text-red-800 sm:ml-auto">
                             Изтрий схемата
                         </Button>
-
-                        <div className="flex flex-wrap gap-2.5">
-                            <Button variant="outline" asChild>
-                                <Link href={route('vaccination-schemes.index')}>Откажи</Link>
-                            </Button>
-                            <Button type="submit" disabled={processing}>
-                                Запази
-                            </Button>
-                        </div>
                     </div>
                 </form>
             </Panel>

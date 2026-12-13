@@ -1,7 +1,6 @@
 import Panel from '@/components/panel';
 import { Link } from '@inertiajs/react';
 
-// Основните данни за животното в дясната колона на профила.
 export default function AnimalFacts({ farm, animal, lastWeight }) {
     return (
         <Panel title="Данни">

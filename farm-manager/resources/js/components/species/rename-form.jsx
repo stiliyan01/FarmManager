@@ -3,7 +3,6 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { useForm } from '@inertiajs/react';
 
-// Малка форма за преименуване на място – на вид или на порода.
 export default function RenameForm({ url, value, onDone }) {
     const { data, setData, put, processing, errors } = useForm({ name: value });
 

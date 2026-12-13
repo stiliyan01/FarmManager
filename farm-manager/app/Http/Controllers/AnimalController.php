@@ -63,7 +63,6 @@ class AnimalController extends Controller
     {
         Gate::authorize('create', [Animal::class, $farm]);
 
-        // Възможни майки – активните женски животни във фермата.
         $mothers = $farm->animals()
             ->where('sex', 'female')
             ->where('status', AnimalStatus::Active)
@@ -74,7 +73,6 @@ class AnimalController extends Controller
             'farm' => $farm->only('id', 'name'),
             'species' => Species::with('breeds')->orderBy('name')->get(),
             'mothers' => $mothers,
-            // При „Регистрирай раждане“ от профила майката идва избрана.
             'motherId' => $request->integer('mother_id') ?: null,
         ]);
     }
@@ -136,7 +134,6 @@ class AnimalController extends Controller
             ];
         }
 
-        // Предстоящи ваксинации има смисъл да се показват само за активни животни.
         $vaccinations = [];
         if ($animal->isActive()) {
             $mandatorySchemes = VaccinationScheme::where('mandatory', true)->get();
@@ -180,7 +177,6 @@ class AnimalController extends Controller
         ]);
     }
 
-    // Данни за карантинната лента в профила. null, ако животното не е под карантина.
     private function quarantineInfo(Animal $animal): ?array
     {
         if (! $animal->isUnderQuarantine()) {
@@ -193,7 +189,6 @@ class AnimalController extends Controller
         ];
     }
 
-    // Дата и оставащи дни. null, ако срокът го няма или вече е минал.
     private function withdrawalInfo(?Carbon $until): ?array
     {
         if ($until === null || $until->lt(today())) {

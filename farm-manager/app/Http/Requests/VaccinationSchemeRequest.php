@@ -4,7 +4,6 @@ namespace App\Http\Requests;
 
 use Illuminate\Foundation\Http\FormRequest;
 
-// Нова схема и редакция на схема – правилата са едни и същи.
 class VaccinationSchemeRequest extends FormRequest
 {
     public function rules(): array

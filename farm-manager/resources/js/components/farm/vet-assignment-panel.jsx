@@ -3,13 +3,13 @@ import Panel from '@/components/panel';
 import SelectInput from '@/components/select-input';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
+import { today } from '@/lib/utils';
 import { useForm } from '@inertiajs/react';
 
-// Назначаване и смяна на обслужващия ветеринар + историята на назначенията.
 export default function VetAssignmentPanel({ farm, currentVet, assignments, vets }) {
     const { data, setData, post, processing, errors } = useForm({
         vet_id: '',
-        valid_from: new Date().toISOString().slice(0, 10), // днешна дата
+        valid_from: today(),
     });
 
     function submit(event) {

@@ -7,13 +7,11 @@ import UserList from '@/components/user/user-list';
 import AppLayout from '@/layouts/app-layout';
 import { Head, Link, router } from '@inertiajs/react';
 
-// Потребители и роли – началната страница на администратора.
 export default function UserIndex({ users, usersCount, roleCounts, nomenclatures, filters }) {
     function applyFilters(changes) {
         router.get(route('users.index'), { ...filters, ...changes }, { preserveState: true });
     }
 
-    // Второ натискане на избраната роля маха филтъра.
     function toggleRole(role) {
         if (filters.role === role) {
             applyFilters({ role: 'all' });
@@ -51,8 +49,8 @@ export default function UserIndex({ users, usersCount, roleCounts, nomenclatures
                 ))}
             </section>
 
-            <div className="grid items-start gap-4 xl:grid-cols-4">
-                <div className="min-w-0 xl:col-span-3">
+            <div className="grid items-start gap-4 xl:grid-cols-[minmax(0,1fr)_14rem]">
+                <div className="min-w-0">
                     <div className="mb-4">
                         <SearchForm value={filters.search} placeholder="Търси по име или имейл" onSearch={(search) => applyFilters({ search })} />
                     </div>
@@ -62,7 +60,7 @@ export default function UserIndex({ users, usersCount, roleCounts, nomenclatures
                 </div>
 
                 <Panel title="Номенклатури">
-                    <div className="grid grid-cols-2 gap-2.5">
+                    <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-4 xl:grid-cols-1">
                         <div className="bg-muted/60 rounded-lg p-3">
                             <div className="text-lg font-bold">{nomenclatures.regions}</div>
                             <div className="text-muted-foreground text-[13px]">области</div>

@@ -12,23 +12,19 @@ use Illuminate\Support\Facades\Gate;
 use Inertia\Inertia;
 use Maatwebsite\Excel\Facades\Excel;
 
-// Отчети за изтегляне – всеки може да се свали като Excel или като PDF.
 class ReportController extends Controller
 {
-    // Страницата „Отчети“ на фермата.
     public function index(Farm $farm)
     {
         Gate::authorize('view', $farm);
 
         return Inertia::render('reports/index', [
             'farm' => $farm->only('id', 'name'),
-            // Периодът по подразбиране е от началото на годината до днес.
             'defaultFrom' => today()->startOfYear()->toDateString(),
             'defaultTo' => today()->toDateString(),
         ]);
     }
 
-    // Ветеринарните записи за период – дневникът на фермата.
     public function vetEvents(Request $request, Farm $farm, string $format)
     {
         Gate::authorize('view', $farm);
@@ -72,7 +68,6 @@ class ReportController extends Controller
         ]);
     }
 
-    // Регистърът на животните – всички, и продадените, и умрелите.
     public function animals(Farm $farm, string $format)
     {
         Gate::authorize('view', $farm);
@@ -106,7 +101,6 @@ class ReportController extends Controller
         ]);
     }
 
-    // Отчетът по област на инспектора – по един ред за всяка ферма.
     public function region(Request $request, string $format, SummarizeRegion $summarizeRegion)
     {
         $region = $request->user()->region;

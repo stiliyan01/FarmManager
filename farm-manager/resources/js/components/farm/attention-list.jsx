@@ -1,6 +1,5 @@
 import AnimalLinks from '@/components/animal-links';
 
-// „1 животно“, „5 животни“
 function animalsText(count) {
     if (count === 1) {
         return '1 животно';
@@ -9,7 +8,6 @@ function animalsText(count) {
     return `${count} животни`;
 }
 
-// „Изисква внимание“: просрочени ваксинации (червено) и животни под карантина (кехлибарено).
 export default function AttentionList({ overdueAnimals, quarantinedAnimals }) {
     if (overdueAnimals.length === 0 && quarantinedAnimals.length === 0) {
         return <p className="text-muted-foreground">Няма нищо, което да изисква внимание.</p>;

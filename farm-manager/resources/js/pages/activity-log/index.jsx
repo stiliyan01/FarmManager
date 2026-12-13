@@ -3,7 +3,6 @@ import Pagination from '@/components/pagination';
 import AppLayout from '@/layouts/app-layout';
 import { Head } from '@inertiajs/react';
 
-// Журналът на действията – кой, кога, какво е създал, редактирал или изтрил.
 export default function ActivityLogIndex({ activities }) {
     return (
         <AppLayout>

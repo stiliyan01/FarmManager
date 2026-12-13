@@ -13,7 +13,7 @@ return new class extends Migration
             $table->foreignId('farm_id')->constrained();
             $table->foreignId('inspector_id')->constrained('users');
             $table->date('inspected_at');
-            $table->string('result'); // ok / violation
+            $table->string('result');
             $table->text('findings')->nullable();
             $table->timestamps();
         });

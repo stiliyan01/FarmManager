@@ -8,7 +8,6 @@ use App\Models\Farm;
 use App\Models\User;
 use Illuminate\Support\Carbon;
 
-// Назначаване и смяна на обслужващия ветеринар (от регистратора).
 class FarmVetController extends Controller
 {
     public function store(AssignVetRequest $request, Farm $farm, AssignVet $assignVet)

@@ -9,7 +9,6 @@ import AppLayout from '@/layouts/app-layout';
 import { inspectionResultColors } from '@/lib/colors';
 import { Head, Link } from '@inertiajs/react';
 
-// Контролното табло на инспектора за областта му.
 export default function ControlIndex({ region, year, stats, vets, signals, recentInspections }) {
     let programPercent = '—';
     if (stats.program_percent !== null) {
@@ -21,7 +20,6 @@ export default function ControlIndex({ region, year, stats, vets, signals, recen
             <Head title="Контрол" />
 
             <PageHeader title={`Контрол – област ${region}`} subtitle={`Държавна профилактична програма · ${year}`}>
-                {/* Обикновени връзки, а не Inertia – отговорът е файл за изтегляне */}
                 <Button variant="outline" asChild>
                     <a href={route('reports.region', 'pdf')}>Отчет за областта (PDF)</a>
                 </Button>

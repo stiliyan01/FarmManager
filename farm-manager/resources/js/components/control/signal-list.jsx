@@ -6,7 +6,6 @@ const signalColors = {
     amber: { box: 'bg-amber-50', title: 'text-amber-800' },
 };
 
-// Сигналите за инспектора: просрочени ваксинации, закъснели записи, ферми без ветеринар.
 export default function SignalList({ signals }) {
     if (signals.length === 0) {
         return <p className="text-muted-foreground">Няма сигнали – програмата се изпълнява навреме.</p>;

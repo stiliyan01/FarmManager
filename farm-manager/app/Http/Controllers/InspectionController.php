@@ -11,7 +11,6 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Gate;
 use Inertia\Inertia;
 
-// Проверките на инспекторите. Инспекторът вижда своята област, администраторът – всички.
 class InspectionController extends Controller
 {
     public function index(Request $request)
@@ -66,7 +65,6 @@ class InspectionController extends Controller
                 ['value' => InspectionResult::Ok->value, 'label' => InspectionResult::Ok->label()],
                 ['value' => InspectionResult::Violation->value, 'label' => InspectionResult::Violation->label()],
             ],
-            // От таблото на фермата тя идва избрана.
             'selectedFarmId' => $request->integer('farm_id') ?: null,
         ]);
     }

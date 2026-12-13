@@ -10,8 +10,6 @@ use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
 
-// Нов ветеринарен запис за едно или няколко животни.
-// Масов запис (няколко животни) = по един ред на животно с общ batch_id.
 class CreateVetEvents
 {
     public function __construct(private CalculateWithdrawalDates $calculateWithdrawalDates) {}
@@ -21,7 +19,6 @@ class CreateVetEvents
         $eventDate = Carbon::parse($data['event_date']);
         $medication = Medication::find($data['medication_id'] ?? null);
 
-        // Правило 1: карантинният срок се смята тук, в сървъра.
         $withdrawalDates = $this->calculateWithdrawalDates->handle($medication, $eventDate);
 
         $batchId = null;

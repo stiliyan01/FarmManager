@@ -1,7 +1,6 @@
 import FormField from '@/components/form-field';
 import { Input } from '@/components/ui/input';
 
-// Полетата на препарата – едни и същи при създаване и при редакция.
 export default function MedicationForm({ data, setData, errors }) {
     return (
         <>

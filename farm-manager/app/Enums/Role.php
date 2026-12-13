@@ -21,7 +21,6 @@ enum Role: string
         };
     }
 
-    // За падащото меню във формата за потребител.
     public static function options(): array
     {
         $options = [];
@@ -33,7 +32,6 @@ enum Role: string
         return $options;
     }
 
-    // За картите с броя потребители по роли.
     public function pluralLabel(): string
     {
         return match ($this) {

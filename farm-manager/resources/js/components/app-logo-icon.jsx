@@ -1,4 +1,3 @@
-// Логото – къщичка (ферма).
 export default function AppLogoIcon(props) {
     return (
         <svg

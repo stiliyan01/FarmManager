@@ -14,7 +14,7 @@ return new class extends Migration
             $table->string('ear_tag')->unique();
             $table->foreignId('species_id')->constrained();
             $table->foreignId('breed_id')->nullable()->constrained();
-            $table->string('sex'); // female / male
+            $table->string('sex');
             $table->date('birth_date')->nullable();
             $table->foreignId('mother_id')->nullable()->constrained('animals')->nullOnDelete();
             $table->string('group_name')->nullable();

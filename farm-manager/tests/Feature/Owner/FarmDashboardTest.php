@@ -52,7 +52,6 @@ test('farm dashboard counts animals, quarantine and overdue vaccinations', funct
         'mandatory' => true,
     ]);
 
-    // Ваксинирано преди месец и лекувано преди 2 дни – под карантина, но ваксината е наред.
     $treatedAnimal = Animal::factory()->create(['farm_id' => $farm->id, 'species_id' => $sheep->id]);
     VetEvent::factory()->create([
         'animal_id' => $treatedAnimal->id,
@@ -68,7 +67,6 @@ test('farm dashboard counts animals, quarantine and overdue vaccinations', funct
         'meat_withdrawal_until' => today()->addDays(18),
     ]);
 
-    // Никога не е ваксинирано – просрочено.
     Animal::factory()->create(['farm_id' => $farm->id, 'species_id' => $sheep->id]);
 
     $this->actingAs($owner)

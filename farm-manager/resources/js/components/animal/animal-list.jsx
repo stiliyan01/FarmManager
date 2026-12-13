@@ -2,7 +2,6 @@ import Pill from '@/components/pill';
 import { animalStatusColors } from '@/lib/colors';
 import { Link } from '@inertiajs/react';
 
-// Списъкът с животни: на телефон – карти, на широк екран – таблица.
 export default function AnimalList({ animals }) {
     if (animals.length === 0) {
         return <p className="bg-card text-muted-foreground rounded-lg border px-4 py-6">Няма животни, които да отговарят на търсенето.</p>;
@@ -10,7 +9,7 @@ export default function AnimalList({ animals }) {
 
     return (
         <>
-            <div className="flex flex-col gap-2.5 lg:hidden">
+            <div className="grid gap-2.5 lg:grid-cols-2 xl:hidden">
                 {animals.map((animal) => (
                     <Link key={animal.id} href={route('animals.show', animal.id)} className="bg-card block rounded-lg border px-4 py-3">
                         <div className="flex items-center justify-between gap-3">
@@ -33,7 +32,7 @@ export default function AnimalList({ animals }) {
                 ))}
             </div>
 
-            <div className="bg-card hidden overflow-hidden rounded-lg border lg:block">
+            <div className="bg-card relative hidden overflow-x-auto rounded-lg border xl:block">
                 <table className="w-full">
                     <thead>
                         <tr className="text-muted-foreground border-b text-left text-xs">

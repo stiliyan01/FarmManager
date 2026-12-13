@@ -29,7 +29,6 @@
     --color-input: var(--input);
     --color-ring: var(--ring);
 
-    /* Цветове на страничното меню според ролята */
     --color-menu-farm: #14261d;
     --color-menu-farm-active: #24402f;
     --color-menu-farm-user: #1c3326;
@@ -41,7 +40,6 @@
     --color-menu-admin-user: #252931;
 }
 
-/* Цветовете на приложението (от одобрените макети) */
 :root {
     --background: #f4f5f2;
     --foreground: #17201b;
@@ -65,7 +63,6 @@
     --radius: 0.75rem;
 }
 
-/* Бутоните и връзките на ОДБХ са в синьо, на админа – в графит (класът се слага в app-layout.jsx). */
 .theme-odbh {
     --color-primary: #26385a;
     --color-ring: #26385a;

@@ -2,13 +2,11 @@ import Pill from '@/components/pill';
 import { farmStatusColors } from '@/lib/colors';
 import { Link } from '@inertiajs/react';
 
-// Списъкът с ферми за ОДБХ и админа: на телефон – карти, на широк екран – таблица.
 export default function FarmList({ farms, canManage }) {
     if (farms.length === 0) {
         return <p className="bg-card text-muted-foreground rounded-lg border px-4 py-6">Няма обекти, които да отговарят на търсенето.</p>;
     }
 
-    // Регистраторът отива към управлението на обекта, инспекторът – към таблото му.
     function farmUrl(farm) {
         if (canManage) {
             return route('farms.edit', farm.id);
@@ -40,7 +38,7 @@ export default function FarmList({ farms, canManage }) {
                 ))}
             </div>
 
-            <div className="bg-card hidden overflow-hidden rounded-lg border lg:block">
+            <div className="bg-card relative hidden overflow-x-auto rounded-lg border lg:block">
                 <table className="w-full">
                     <thead>
                         <tr className="text-muted-foreground border-b text-left text-xs">

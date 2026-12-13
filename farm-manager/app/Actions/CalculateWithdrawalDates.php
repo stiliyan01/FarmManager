@@ -5,8 +5,6 @@ namespace App\Actions;
 use App\Models\Medication;
 use Illuminate\Support\Carbon;
 
-// Карантинен срок: до коя дата млякото и месото от животното не бива да се ползват.
-// Без препарат (напр. при преглед) карантина няма.
 class CalculateWithdrawalDates
 {
     public function handle(?Medication $medication, Carbon $eventDate): array

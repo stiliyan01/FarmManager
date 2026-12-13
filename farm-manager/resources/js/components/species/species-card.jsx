@@ -5,7 +5,6 @@ import { Input } from '@/components/ui/input';
 import { useForm } from '@inertiajs/react';
 import { useState } from 'react';
 
-// Един вид с породите му: преименуване на вида и на породите, добавяне на нова порода.
 export default function SpeciesCard({ species }) {
     const [isRenaming, setIsRenaming] = useState(false);
     const [renamingBreedId, setRenamingBreedId] = useState(null);

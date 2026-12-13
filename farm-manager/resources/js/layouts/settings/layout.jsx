@@ -5,11 +5,10 @@ const settingsLinks = [
     { title: 'Парола', routeName: 'password.edit' },
 ];
 
-// Страниците с настройки на акаунта – меню вляво и съдържание вдясно.
 export default function SettingsLayout({ children }) {
     return (
         <div>
-            <h1 className="mb-1 text-[28px] font-bold tracking-tight">Настройки</h1>
+            <h1 className="mb-1 text-2xl font-bold tracking-tight md:text-[28px]">Настройки</h1>
             <p className="text-muted-foreground mb-8">Вашият профил и парола</p>
 
             <div className="flex flex-col gap-8 lg:flex-row lg:gap-12">

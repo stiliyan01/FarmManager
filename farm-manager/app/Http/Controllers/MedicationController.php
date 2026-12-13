@@ -8,7 +8,6 @@ use App\Models\Medication;
 use Illuminate\Http\Request;
 use Inertia\Inertia;
 
-// Препаратите. Ветеринарят ги вижда за справка, администраторът ги поддържа.
 class MedicationController extends Controller
 {
     public function index(Request $request)
@@ -50,7 +49,6 @@ class MedicationController extends Controller
         ]);
     }
 
-    // Новите срокове важат за новите записи. Старите си пазят изчислените дати.
     public function update(MedicationRequest $request, Medication $medication)
     {
         $medication->update($request->validated());

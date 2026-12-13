@@ -1,7 +1,5 @@
 <?php
 
-// Само настройката, която сменяме: страниците са в resources/js/pages и са .jsx.
-// Останалите настройки идват от пакета.
 return [
     'testing' => [
         'ensure_pages_exist' => true,

@@ -8,7 +8,6 @@ import AppLayout from '@/layouts/app-layout';
 import { Head, Link, router } from '@inertiajs/react';
 
 export default function AnimalIndex({ farm, animals, filters, canAddAnimal }) {
-    // Търсенето и филтърът се правят в сървъра – той връща по 10 животни на страница.
     function applyFilters(changes) {
         router.get(route('farms.animals.index', farm.id), { ...filters, ...changes }, { preserveState: true });
     }

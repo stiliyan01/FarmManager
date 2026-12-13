@@ -19,7 +19,6 @@ enum VetEventType: string
         };
     }
 
-    // За бутоните и падащите менюта във фронтенда.
     public static function options(): array
     {
         $options = [];

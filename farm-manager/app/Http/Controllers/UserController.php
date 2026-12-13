@@ -13,7 +13,6 @@ use App\Models\User;
 use Illuminate\Http\Request;
 use Inertia\Inertia;
 
-// Потребители и роли – само за администратора.
 class UserController extends Controller
 {
     public function index(Request $request)
@@ -48,7 +47,6 @@ class UserController extends Controller
             ];
         });
 
-        // Брой потребители по роли – за картите над таблицата.
         $roleCounts = [];
         foreach (Role::cases() as $roleCase) {
             $roleCounts[] = [
@@ -100,7 +98,6 @@ class UserController extends Controller
     {
         $data = $this->withRegionOnlyForOdbh($request->validated());
 
-        // Празно поле за парола – паролата остава старата.
         if (empty($data['password'])) {
             unset($data['password']);
         }
@@ -110,7 +107,6 @@ class UserController extends Controller
         return redirect()->route('users.index')->with('success', 'Промените по '.$user->name.' са запазени.');
     }
 
-    // Област има само служителят на ОДБХ. За другите роли полето се изчиства.
     private function withRegionOnlyForOdbh(array $data): array
     {
         if ($data['role'] !== Role::Registrar->value && $data['role'] !== Role::Inspector->value) {
@@ -120,7 +116,6 @@ class UserController extends Controller
         return $data;
     }
 
-    // Обхватът на ролята: фермите на собственика или ветеринаря, областта на служителя на ОДБХ.
     private function scope(User $user): string
     {
         if ($user->role === Role::Owner) {

@@ -6,9 +6,6 @@ use App\Enums\VetEventType;
 use App\Models\Animal;
 use Illuminate\Support\Collection;
 
-// Правило 2: кога е следващата задължителна ваксинация на животното.
-// Следваща = последната ваксинация + интервала от схемата. Ако животното никога
-// не е ваксинирано с този препарат, ваксинацията се води просрочена.
 class CalculateVaccinationDueDates
 {
     public function handle(Animal $animal, Collection $mandatorySchemes): array

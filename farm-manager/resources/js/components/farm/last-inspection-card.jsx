@@ -1,7 +1,6 @@
 import Pill from '@/components/pill';
 import { inspectionResultColors } from '@/lib/colors';
 
-// Последната проверка от ОДБХ в долната част на таблото.
 export default function LastInspectionCard({ inspection }) {
     if (!inspection) {
         return <section className="bg-card text-muted-foreground rounded-lg border px-5 py-4">Фермата още не е проверявана от ОДБХ.</section>;

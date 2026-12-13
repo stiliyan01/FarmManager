@@ -38,7 +38,6 @@ test('animals can be filtered by status and searched by ear tag', function () {
     Animal::factory()->create(['farm_id' => $this->farm->id, 'ear_tag' => 'BG2000000002']);
     Animal::factory()->create(['farm_id' => $this->farm->id, 'ear_tag' => 'BG3000000003', 'status' => AnimalStatus::Sold]);
 
-    // По подразбиране се показват само активните.
     $this->actingAs($this->owner)
         ->get(route('farms.animals.index', $this->farm))
         ->assertInertia(fn (Assert $page) => $page->where('animals.total', 2));

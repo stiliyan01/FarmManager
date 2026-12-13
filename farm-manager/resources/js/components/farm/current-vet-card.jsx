@@ -1,4 +1,3 @@
-// Обслужващият ветеринар на фермата.
 export default function CurrentVetCard({ vet }) {
     if (!vet) {
         return (

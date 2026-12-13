@@ -8,14 +8,12 @@ use App\Models\VetEvent;
 use Illuminate\Database\Seeder;
 use Spatie\Activitylog\Facades\CauserResolver;
 
-// Две корекции на записи от ветеринаря – за да не е празен журналът в демото.
 class ActivityLogSeeder extends Seeder
 {
     public function run(): void
     {
         $vet = User::where('email', 'vet@stado.test')->first();
 
-        // Журналът записва кой е направил промяната.
         CauserResolver::setCauser($vet);
 
         $treatment = VetEvent::where('vet_id', $vet->id)->where('type', VetEventType::Treatment)->first();

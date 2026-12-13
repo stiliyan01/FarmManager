@@ -24,7 +24,6 @@ class Farm extends Model
         'status',
     ];
 
-    // Регистрацията на фермата и промените по нея отиват в журнала.
     public function getActivitylogOptions(): LogOptions
     {
         return LogOptions::defaults()
@@ -63,13 +62,11 @@ class Farm extends Model
         return $this->hasMany(Invitation::class);
     }
 
-    // Цялата история на назначените ветеринари.
     public function vetAssignments(): HasMany
     {
         return $this->hasMany(FarmVet::class);
     }
 
-    // Текущото назначение – това, което още няма крайна дата.
     public function activeVetAssignment(): HasOne
     {
         return $this->hasOne(FarmVet::class)->whereNull('valid_to');

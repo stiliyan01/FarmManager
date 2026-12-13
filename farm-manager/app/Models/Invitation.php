@@ -34,7 +34,6 @@ class Invitation extends Model
         return $this->belongsTo(Farm::class);
     }
 
-    // pending – чака отговор, accepted – приета, expired – изтекла.
     public function status(): string
     {
         if ($this->accepted_at !== null) {

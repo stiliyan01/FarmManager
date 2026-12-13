@@ -9,8 +9,6 @@ use App\Notifications\FarmInvitation;
 use Illuminate\Support\Facades\Notification;
 use Illuminate\Support\Str;
 
-// Покана към собственика на фермата по имейл. Валидна е 7 дни.
-// Собственикът я приема от линка в писмото и тогава става собственик на фермата.
 class InviteOwner
 {
     public function handle(Farm $farm, string $email): Invitation

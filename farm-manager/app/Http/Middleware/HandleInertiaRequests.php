@@ -9,7 +9,6 @@ class HandleInertiaRequests extends Middleware
 {
     protected $rootView = 'app';
 
-    // Данни, които получава всяка страница.
     public function share(Request $request): array
     {
         $user = $request->user();
@@ -20,7 +19,6 @@ class HandleInertiaRequests extends Middleware
             'auth' => [
                 'user' => $user,
                 'roleLabel' => $user?->role->label(),
-                // Областта на служителя на ОДБХ – показва се под името в менюто.
                 'regionName' => $user?->region?->name,
             ],
             'flash' => [

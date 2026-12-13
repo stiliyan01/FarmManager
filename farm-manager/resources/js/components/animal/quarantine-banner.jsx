@@ -10,7 +10,6 @@ function daysLeftText(daysLeft) {
     return `още ${daysLeft} дни`;
 }
 
-// Кехлибарена лента в профила, когато животното е под карантинен срок.
 export default function QuarantineBanner({ quarantine }) {
     return (
         <div

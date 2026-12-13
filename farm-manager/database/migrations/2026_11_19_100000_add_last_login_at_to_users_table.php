@@ -9,7 +9,6 @@ return new class extends Migration
     public function up(): void
     {
         Schema::table('users', function (Blueprint $table) {
-            // Показва се в списъка с потребители в админа.
             $table->timestamp('last_login_at')->nullable()->after('phone');
         });
     }

@@ -3,15 +3,26 @@ import InputError from '@/components/input-error';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import AuthLayout from '@/layouts/auth-layout';
-import { Head, Link, useForm } from '@inertiajs/react';
+import { Head, Link, router, useForm, usePage } from '@inertiajs/react';
 
-// Приемане на покана за ферма. step: register – нов акаунт, login – трябва първо да влезе, accept – само потвърждава.
 export default function InvitationAccept({ invitation, step, problem }) {
+    const { auth } = usePage().props;
+    const isOtherUser = auth.user !== null && auth.user.email !== invitation.email;
     const { data, setData, post, processing, errors, reset } = useForm({
         name: '',
         password: '',
         password_confirmation: '',
     });
+
+    function logout() {
+        router.post(
+            route('logout'),
+            {},
+            {
+                onSuccess: () => router.visit(route('invitations.show', invitation.token)),
+            },
+        );
+    }
 
     function submit(event) {
         event.preventDefault();
@@ -27,6 +38,11 @@ export default function InvitationAccept({ invitation, step, problem }) {
             {problem && (
                 <div className="grid gap-4">
                     <p className="rounded-lg border border-red-100 bg-red-50 px-4 py-3 text-red-800">{problem}</p>
+                    {isOtherUser && (
+                        <Button type="button" onClick={logout}>
+                            Изход
+                        </Button>
+                    )}
                     <Button variant="outline" asChild>
                         <Link href={route('dashboard')}>Към системата</Link>
                     </Button>

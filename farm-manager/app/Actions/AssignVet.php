@@ -8,9 +8,6 @@ use App\Models\User;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\DB;
 
-// Правило 4: назначаване или смяна на обслужващия ветеринар.
-// Текущото назначение не се трие – затваря се с деня преди новото.
-// Така старият ветеринар губи достъп, а историята и записите му остават.
 class AssignVet
 {
     public function handle(Farm $farm, User $vet, Carbon $validFrom, User $assignedBy): FarmVet

@@ -1,7 +1,6 @@
 import { Button } from '@/components/ui/button';
 import { Link } from '@inertiajs/react';
 
-// Разделът „Потомство“. Собственикът може да регистрира раждане от тук.
 export default function OffspringList({ farm, animal, offspring, canEdit }) {
     const canRegisterBirth = canEdit && animal.is_active && animal.sex === 'female';
 

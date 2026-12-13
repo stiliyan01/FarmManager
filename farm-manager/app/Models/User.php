@@ -38,25 +38,21 @@ class User extends Authenticatable
         ];
     }
 
-    // Областта – само за регистратор и инспектор.
     public function region(): BelongsTo
     {
         return $this->belongsTo(Region::class);
     }
 
-    // Фермите, на които потребителят е собственик.
     public function ownedFarms(): HasMany
     {
         return $this->hasMany(Farm::class, 'owner_id');
     }
 
-    // Всички назначения на ветеринаря – и текущите, и старите.
     public function vetAssignments(): HasMany
     {
         return $this->hasMany(FarmVet::class, 'vet_id');
     }
 
-    // Фермите, към които ветеринарят е назначен в момента.
     public function assignedFarms(): BelongsToMany
     {
         return $this->belongsToMany(Farm::class, 'farm_vet', 'vet_id', 'farm_id')->wherePivotNull('valid_to');
@@ -67,7 +63,6 @@ class User extends Authenticatable
         return $this->hasMany(VetEvent::class, 'vet_id');
     }
 
-    // Дали ветеринарят е назначен към фермата в момента (назначение без крайна дата).
     public function isActiveVetFor(Farm $farm): bool
     {
         return $this->vetAssignments()

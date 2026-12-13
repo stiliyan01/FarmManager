@@ -10,7 +10,6 @@ use App\Models\Invitation;
 use Illuminate\Http\Request;
 use Inertia\Inertia;
 
-// Поканите към собственици – от регистратора.
 class InvitationController extends Controller
 {
     public function index(Request $request)
@@ -37,7 +36,6 @@ class InvitationController extends Controller
                 'expires_at' => $invitation->expires_at->format('d.m.Y'),
                 'status' => $status,
                 'status_label' => $invitation->statusLabel(),
-                // Линкът се показва, за да може да се прати и по друг начин (напр. по телефон).
                 'url' => $status === 'pending' ? route('invitations.show', $invitation->token) : null,
             ];
         });

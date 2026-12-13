@@ -4,7 +4,6 @@ import { Checkbox } from '@/components/ui/checkbox';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 
-// Полетата на схемата – едни и същи при създаване и при редакция.
 export default function SchemeForm({ data, setData, errors, species, medications }) {
     return (
         <>

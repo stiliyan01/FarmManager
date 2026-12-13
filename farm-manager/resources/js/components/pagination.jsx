@@ -2,7 +2,6 @@ import { Link } from '@inertiajs/react';
 
 const buttonClass = 'border-input flex h-11 items-center rounded-md border bg-white px-4 text-sm font-medium';
 
-// Страниране под списъците. Сървърът връща по 10 реда на страница (paginate(10) в контролера).
 export default function Pagination({ paginator }) {
     if (paginator.total === 0) {
         return null;

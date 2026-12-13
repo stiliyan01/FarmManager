@@ -7,7 +7,6 @@ test('guests are redirected to the login page', function () {
     $this->get('/dashboard')->assertRedirect('/login');
 });
 
-// Собственик без ферма вижда съобщение, че ОДБХ още не е регистрирала фермата му.
 test('owner without a farm can visit the dashboard', function () {
     $this->actingAs(User::factory()->create());
 

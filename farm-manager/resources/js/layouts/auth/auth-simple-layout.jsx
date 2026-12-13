@@ -1,6 +1,5 @@
 import AppLogoIcon from '@/components/app-logo-icon';
 
-// Страниците за вход, регистрация и забравена парола – формата е в средата на екрана.
 export default function AuthSimpleLayout({ children, title, description }) {
     return (
         <div className="flex min-h-svh flex-col items-center justify-center gap-6 p-6 md:p-10">

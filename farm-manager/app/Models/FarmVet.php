@@ -8,7 +8,6 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Spatie\Activitylog\LogOptions;
 use Spatie\Activitylog\Traits\LogsActivity;
 
-// Назначение на ветеринар към ферма за определен период.
 class FarmVet extends Model
 {
     use HasFactory, LogsActivity;
@@ -31,7 +30,6 @@ class FarmVet extends Model
         ];
     }
 
-    // Назначаването и смяната на ветеринар отиват в журнала.
     public function getActivitylogOptions(): LogOptions
     {
         return LogOptions::defaults()
@@ -50,7 +48,6 @@ class FarmVet extends Model
         return $this->belongsTo(User::class, 'vet_id');
     }
 
-    // Регистраторът, който е направил назначението.
     public function assignedBy(): BelongsTo
     {
         return $this->belongsTo(User::class, 'assigned_by');

@@ -7,7 +7,6 @@ import { Input } from '@/components/ui/input';
 import AppLayout from '@/layouts/app-layout';
 import { Head, useForm } from '@inertiajs/react';
 
-// Номенклатурата „Видове и породи“.
 export default function SpeciesIndex({ species }) {
     const { data, setData, post, processing, errors, reset } = useForm({ name: '' });
 

@@ -7,7 +7,6 @@ use App\Models\Inspection;
 use Illuminate\Http\Request;
 use Inertia\Inertia;
 
-// Контролното табло на инспектора – как се изпълнява програмата в областта.
 class ControlController extends Controller
 {
     public function index(Request $request, SummarizeRegion $summarizeRegion)
@@ -58,7 +57,6 @@ class ControlController extends Controller
         ]);
     }
 
-    // „Изпълнение по ветеринар“ – фермите на всеки ветеринар събрани на един ред. Най-слабите са първи.
     private function vetRows(array $summaries): array
     {
         $rows = [];
@@ -88,7 +86,6 @@ class ControlController extends Controller
             $rows[$vet->id]['vaccinations_total'] += $summary['vaccinations_total'];
             $rows[$vet->id]['vaccinations_on_time'] += $summary['vaccinations_on_time'];
 
-            // Броят се само закъснелите записи, въведени от самия ветеринар.
             foreach ($summary['late_events'] as $event) {
                 if ($event->vet_id === $vet->id) {
                     $rows[$vet->id]['late']++;
@@ -111,7 +108,6 @@ class ControlController extends Controller
         return $rows;
     }
 
-    // Процент на задължителните ваксинации, които са в срок. null – няма какво да се ваксинира.
     private function percent(int $onTime, int $total): ?int
     {
         if ($total === 0) {
@@ -121,7 +117,6 @@ class ControlController extends Controller
         return (int) round($onTime / $total * 100);
     }
 
-    // „в норма“ – няма просрочени и закъснели; „риск“ – под 80% в срок; иначе „наблюдение“.
     private function rating(int $overdue, int $late, ?int $percent): string
     {
         if ($overdue === 0 && $late === 0) {
@@ -144,7 +139,6 @@ class ControlController extends Controller
         };
     }
 
-    // Червено – просрочени ваксинации. Кехлибарено – закъснели записи и ферми без ветеринар.
     private function signals(array $summaries): array
     {
         $redSignals = [];
@@ -166,7 +160,6 @@ class ControlController extends Controller
             }
 
             if (count($summary['late_events']) > 0) {
-                // Едно животно може да има няколко закъснели записа – показваме го веднъж.
                 $animals = [];
                 foreach ($summary['late_events'] as $event) {
                     $animals[$event->animal_id] = ['id' => $event->animal_id, 'ear_tag' => $event->animal->ear_tag];

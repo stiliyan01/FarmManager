@@ -5,7 +5,6 @@ import { Button } from '@/components/ui/button';
 import AppLayout from '@/layouts/app-layout';
 import { Head, Link, router } from '@inertiajs/react';
 
-// Препаратите и карантинните им срокове. Ветеринарят ги гледа за справка, админът ги поддържа.
 export default function MedicationIndex({ medications, filters, canManage }) {
     function search(text) {
         router.get(route('medications.index'), { search: text }, { preserveState: true });
@@ -52,7 +51,7 @@ export default function MedicationIndex({ medications, filters, canManage }) {
                         ))}
                     </div>
 
-                    <div className="bg-card hidden overflow-hidden rounded-lg border lg:block">
+                    <div className="bg-card relative hidden overflow-x-auto rounded-lg border lg:block">
                         <table className="w-full">
                             <thead>
                                 <tr className="text-muted-foreground border-b text-left text-xs">

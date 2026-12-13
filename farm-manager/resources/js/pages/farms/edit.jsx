@@ -8,7 +8,6 @@ import { Input } from '@/components/ui/input';
 import AppLayout from '@/layouts/app-layout';
 import { Head, Link, useForm } from '@inertiajs/react';
 
-// Управление на обекта от регистратора: данни, собственик и обслужващ ветеринар.
 export default function FarmEdit({ farm, owner, invitations, currentVet, assignments, vets }) {
     const { data, setData, put, processing, errors } = useForm({
         reg_number: farm.reg_number,

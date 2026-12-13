@@ -1,6 +1,5 @@
 import { cn } from '@/lib/utils';
 
-// Бяла карта с рамка – основният блок на страниците.
 export default function Panel({ title, className = '', children }) {
     return (
         <section className={cn('bg-card rounded-lg border p-4 sm:p-5', className)}>

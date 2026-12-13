@@ -3,7 +3,6 @@ import Panel from '@/components/panel';
 import AppLayout from '@/layouts/app-layout';
 import { Head, usePage } from '@inertiajs/react';
 
-// Собственик, който още няма ферма. Останалите роли отиват направо на своето табло.
 export default function Dashboard() {
     const { auth } = usePage().props;
 

@@ -8,7 +8,6 @@ import TypePicker from '@/components/vet-event/type-picker';
 import AppLayout from '@/layouts/app-layout';
 import { Head, Link, router, useForm } from '@inertiajs/react';
 
-// Корекция на запис. Старите и новите стойности остават в журнала.
 export default function VetEventEdit({ farm, vetEvent, medications, types }) {
     const { data, setData, put, processing, errors } = useForm({
         type: vetEvent.type,
@@ -45,6 +44,14 @@ export default function VetEventEdit({ farm, vetEvent, medications, types }) {
             <Head title="Редакция на запис" />
 
             <div className="text-muted-foreground mb-4 text-[13px]">
+                <Link href={route('farms.show', farm.id)} className="text-primary">
+                    {farm.name}
+                </Link>
+                {' / '}
+                <Link href={route('farms.animals.index', farm.id)} className="text-primary">
+                    Животни
+                </Link>
+                {' / '}
                 <Link href={route('animals.show', vetEvent.animal.id)} className="text-primary">
                     {vetEvent.animal.ear_tag}
                 </Link>
@@ -52,12 +59,12 @@ export default function VetEventEdit({ farm, vetEvent, medications, types }) {
                 Редакция на запис
             </div>
 
-            <Panel className="max-w-3xl">
-                <h1 className="text-2xl font-bold tracking-tight">Редакция на запис</h1>
-                <p className="text-muted-foreground mt-1 mb-6">
-                    Животно {vetEvent.animal.ear_tag}. Всяка промяна се записва в журнала – старата и новата стойност.
-                </p>
+            <h1 className="text-2xl font-bold tracking-tight md:text-[28px]">Редакция на запис</h1>
+            <p className="text-muted-foreground mt-1 mb-6">
+                Животно {vetEvent.animal.ear_tag}. Всяка промяна се записва в журнала – старата и новата стойност.
+            </p>
 
+            <Panel className="max-w-3xl">
                 <form onSubmit={submit} className="grid gap-6">
                     <TypePicker types={types} value={data.type} onChange={changeType} error={errors.type} />
 
@@ -81,19 +88,16 @@ export default function VetEventEdit({ farm, vetEvent, medications, types }) {
                         <Textarea id="notes" rows={3} value={data.notes} onChange={(event) => setData('notes', event.target.value)} />
                     </FormField>
 
-                    <div className="flex flex-wrap justify-between gap-2.5">
-                        <Button type="button" variant="outline" onClick={deleteEvent} className="text-red-700">
+                    <div className="flex flex-wrap gap-2.5">
+                        <Button type="submit" disabled={processing}>
+                            Запази промените
+                        </Button>
+                        <Button variant="outline" asChild>
+                            <Link href={route('animals.show', vetEvent.animal.id)}>Откажи</Link>
+                        </Button>
+                        <Button type="button" variant="outline" onClick={deleteEvent} className="text-red-700 hover:text-red-800 sm:ml-auto">
                             Изтрий записа
                         </Button>
-
-                        <div className="flex flex-wrap gap-2.5">
-                            <Button variant="outline" asChild>
-                                <Link href={route('animals.show', vetEvent.animal.id)}>Откажи</Link>
-                            </Button>
-                            <Button type="submit" disabled={processing}>
-                                Запази промените
-                            </Button>
-                        </div>
                     </div>
                 </form>
             </Panel>

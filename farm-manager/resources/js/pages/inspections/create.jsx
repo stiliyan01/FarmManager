@@ -6,13 +6,13 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import AppLayout from '@/layouts/app-layout';
+import { today } from '@/lib/utils';
 import { Head, Link, useForm } from '@inertiajs/react';
 
-// Нова проверка във ферма от областта на инспектора.
 export default function InspectionCreate({ farms, results, selectedFarmId }) {
     const { data, setData, post, processing, errors } = useForm({
         farm_id: selectedFarmId ?? '',
-        inspected_at: new Date().toISOString().slice(0, 10), // днешна дата
+        inspected_at: today(),
         result: 'ok',
         findings: '',
     });

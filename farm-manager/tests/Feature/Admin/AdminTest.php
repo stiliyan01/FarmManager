@@ -113,7 +113,6 @@ test('admin adds a species and a breed and renames the breed', function () {
     $this->actingAs($this->admin)->put(route('breeds.update', $breed), ['name' => 'Мурра'])->assertSessionHasNoErrors();
     expect($breed->fresh()->name)->toBe('Мурра');
 
-    // Една и съща порода не може да се добави два пъти към вида.
     $this->actingAs($this->admin)->post(route('breeds.store', $buffalo), ['name' => 'Мурра'])->assertSessionHasErrors('name');
 });
 
@@ -168,7 +167,6 @@ test('the activity log shows who changed a vet record and how', function () {
     $animal = Animal::factory()->create(['farm_id' => $farm->id]);
     $event = VetEvent::factory()->create(['animal_id' => $animal->id, 'vet_id' => $vet->id, 'dose' => '5 ml']);
 
-    // Журналът взима автора от влезлия потребител.
     $this->actingAs($vet);
     $event->update(['dose' => '8 ml']);
 
