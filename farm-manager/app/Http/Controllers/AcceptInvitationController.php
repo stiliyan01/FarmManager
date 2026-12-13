@@ -16,7 +16,7 @@ class AcceptInvitationController extends Controller
     {
         $invitation = Invitation::where('token', $token)->with('farm')->firstOrFail();
         $user = $request->user();
-        $hasAccount = User::where('email', $invitation->email)->exists();
+        $hasAccount = User::withEmail($invitation->email)->exists();
 
         $step = 'accept';
 
@@ -53,7 +53,7 @@ class AcceptInvitationController extends Controller
         }
 
         if ($user === null) {
-            if (User::where('email', $invitation->email)->exists()) {
+            if (User::withEmail($invitation->email)->exists()) {
                 return redirect()->route('login');
             }
 

@@ -49,7 +49,7 @@ test('admin creates a registrar for a region', function () {
         ])
         ->assertRedirect(route('users.index'));
 
-    $user = User::where('email', 'nov.registrator@example.com')->first();
+    $user = User::withEmail('nov.registrator@example.com')->first();
     expect($user->role)->toBe(Role::Registrar);
     expect($user->region_id)->toBe($this->region->id);
 });
@@ -73,7 +73,7 @@ test('ODBH roles need a region, the other roles do not keep one', function () {
         'password' => 'password',
     ]);
 
-    expect(User::where('email', 'vet@example.com')->first()->region_id)->toBeNull();
+    expect(User::withEmail('vet@example.com')->first()->region_id)->toBeNull();
 });
 
 test('the password stays the same when the field is left empty', function () {

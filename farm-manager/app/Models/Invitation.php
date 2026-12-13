@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use App\Enums\Role;
+use App\Support\EmailHash;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -20,9 +21,23 @@ class Invitation extends Model
         'expires_at',
     ];
 
+    protected $hidden = [
+        'email_hash',
+    ];
+
+    protected static function booted(): void
+    {
+        static::saving(function (Invitation $invitation) {
+            if ($invitation->isDirty('email')) {
+                $invitation->email_hash = EmailHash::make($invitation->email);
+            }
+        });
+    }
+
     protected function casts(): array
     {
         return [
+            'email' => 'encrypted',
             'role' => Role::class,
             'accepted_at' => 'datetime',
             'expires_at' => 'datetime',

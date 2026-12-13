@@ -187,7 +187,9 @@ class FarmController extends Controller
         }
 
         $vets = [];
-        foreach (User::where('role', Role::Vet)->withCount('assignedFarms')->orderBy('name')->get() as $vet) {
+        // Имената са криптирани, затова сортираме след като ги заредим.
+        $vetUsers = User::where('role', Role::Vet)->withCount('assignedFarms')->get()->sortBy('name', SORT_NATURAL | SORT_FLAG_CASE);
+        foreach ($vetUsers as $vet) {
             $vets[] = [
                 'id' => $vet->id,
                 'name' => $vet->name.' · ферми: '.$vet->assigned_farms_count,

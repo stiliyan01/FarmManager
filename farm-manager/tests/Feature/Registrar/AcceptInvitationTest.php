@@ -37,7 +37,7 @@ test('new owner creates an account from the invitation and becomes the farm owne
         'password_confirmation' => 'password',
     ])->assertRedirect(route('farms.show', $invitation->farm));
 
-    $owner = User::where('email', 'nov@example.com')->first();
+    $owner = User::withEmail('nov@example.com')->first();
 
     expect($owner->role)->toBe(Role::Owner);
     expect($invitation->farm->fresh()->owner_id)->toBe($owner->id);
@@ -68,7 +68,7 @@ test('an expired invitation cannot be accepted', function () {
         'password_confirmation' => 'password',
     ])->assertSessionHasErrors('invitation');
 
-    expect(User::where('email', 'nov@example.com')->exists())->toBeFalse();
+    expect(User::withEmail('nov@example.com')->exists())->toBeFalse();
 });
 
 test('an invitation for another email cannot be accepted', function () {

@@ -12,7 +12,7 @@ class InspectionSeeder extends Seeder
 {
     public function run(): void
     {
-        $inspector = User::where('email', 'inspector@stado.test')->first();
+        $inspector = User::withEmail('inspector@stado.test')->first();
 
         Inspection::create([
             'farm_id' => Farm::where('name', 'Ферма Мадара')->first()->id,

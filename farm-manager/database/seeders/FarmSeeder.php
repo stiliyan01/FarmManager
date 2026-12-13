@@ -16,14 +16,14 @@ class FarmSeeder extends Seeder
     public function run(): void
     {
         $shumen = Region::where('name', 'Шумен')->first();
-        $registrar = User::where('email', 'registrar@stado.test')->first();
+        $registrar = User::withEmail('registrar@stado.test')->first();
 
-        $vetIvan = User::where('email', 'vet@stado.test')->first();
-        $vetMaria = User::where('email', 'vet2@stado.test')->first();
+        $vetIvan = User::withEmail('vet@stado.test')->first();
+        $vetMaria = User::withEmail('vet2@stado.test')->first();
 
-        $ownerStoyan = User::where('email', 'owner@stado.test')->first();
-        $ownerElena = User::where('email', 'owner2@stado.test')->first();
-        $ownerNikolay = User::where('email', 'owner3@stado.test')->first();
+        $ownerStoyan = User::withEmail('owner@stado.test')->first();
+        $ownerElena = User::withEmail('owner2@stado.test')->first();
+        $ownerNikolay = User::withEmail('owner3@stado.test')->first();
 
         $madara = Farm::create([
             'region_id' => $shumen->id,
@@ -134,7 +134,7 @@ class FarmSeeder extends Seeder
         foreach ($farms as $data) {
             $ownerId = null;
             if ($data['owner'] !== null) {
-                $ownerId = User::where('email', $data['owner'])->first()->id;
+                $ownerId = User::withEmail($data['owner'])->first()->id;
             }
 
             $farm = Farm::create([

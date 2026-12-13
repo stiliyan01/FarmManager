@@ -11,6 +11,7 @@ use App\Models\Region;
 use App\Models\Species;
 use App\Models\User;
 use Illuminate\Http\Request;
+use Illuminate\Pagination\LengthAwarePaginator;
 use Inertia\Inertia;
 
 class UserController extends Controller
@@ -21,21 +22,36 @@ class UserController extends Controller
         $role = $request->input('role', 'all');
 
         $query = User::with('region')
-            ->withCount('ownedFarms', 'assignedFarms')
-            ->orderBy('name');
+            ->withCount('ownedFarms', 'assignedFarms');
 
         if ($role !== 'all') {
             $query->where('role', $role);
         }
 
+        // Името и имейлът са криптирани в базата, затова търсим и сортираме
+        // след като ги заредим и разшифроваме.
+        $allUsers = $query->get();
+
         if ($search) {
-            $query->where(function ($query) use ($search) {
-                $query->where('name', 'like', '%'.$search.'%')
-                    ->orWhere('email', 'like', '%'.$search.'%');
+            $needle = mb_strtolower($search);
+            $allUsers = $allUsers->filter(function (User $user) use ($needle) {
+                return str_contains(mb_strtolower($user->name), $needle)
+                    || str_contains(mb_strtolower($user->email), $needle);
             });
         }
 
-        $users = $query->paginate(10)->withQueryString()->through(function (User $user) {
+        $allUsers = $allUsers->sortBy('name', SORT_NATURAL | SORT_FLAG_CASE)->values();
+
+        $page = LengthAwarePaginator::resolveCurrentPage();
+        $paginator = new LengthAwarePaginator(
+            $allUsers->forPage($page, 10)->values(),
+            $allUsers->count(),
+            10,
+            $page,
+            ['path' => $request->url()],
+        );
+
+        $users = $paginator->withQueryString()->through(function (User $user) {
             return [
                 'id' => $user->id,
                 'name' => $user->name,

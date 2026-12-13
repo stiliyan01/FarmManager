@@ -12,7 +12,7 @@ class ActivityLogSeeder extends Seeder
 {
     public function run(): void
     {
-        $vet = User::where('email', 'vet@stado.test')->first();
+        $vet = User::withEmail('vet@stado.test')->first();
 
         CauserResolver::setCauser($vet);
 
