@@ -28,8 +28,6 @@ class UserController extends Controller
             $query->where('role', $role);
         }
 
-        // Името и имейлът са криптирани в базата, затова търсим и сортираме
-        // след като ги заредим и разшифроваме.
         $allUsers = $query->get();
 
         if ($search) {

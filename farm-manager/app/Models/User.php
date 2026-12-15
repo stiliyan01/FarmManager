@@ -53,17 +53,11 @@ class User extends Authenticatable
         ];
     }
 
-    /**
-     * Търсене по имейл. Колоната email е криптирана, затова сравняваме хеша.
-     */
     public function scopeWithEmail(Builder $query, string $email): void
     {
         $query->where('email_hash', EmailHash::make($email));
     }
 
-    /**
-     * Токените за смяна на парола се пазят по хеша, а не по самия имейл.
-     */
     public function getEmailForPasswordReset(): string
     {
         return $this->email_hash;

@@ -4,11 +4,6 @@ use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
 
-/**
- * Личните данни (име, имейл, телефон) се пазят криптирани чрез encrypted cast.
- * Криптираният текст е дълъг, затова колоните стават text. Уникалността и
- * търсенето по имейл минават през email_hash.
- */
 return new class extends Migration
 {
     public function up(): void
